@@ -1,0 +1,1 @@
+We'll add some more detail here shortly, but for now please see the [Technical Overview](https://github.com/AMWA-TV/nmos/blob/master/NMOS%20Technical%20Overview.md) for a good introduction to NMOS and the principles behind the specifications.

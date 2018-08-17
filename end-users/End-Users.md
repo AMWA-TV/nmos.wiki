@@ -1,0 +1,1 @@
+These pages are intended to provide hints and tips for anyone looking to purchase and deploy a system which makes use of the NMOS specifications. If you can't find the information you require within the pages on the right, please get in touch via the repository issues and we'll add another section.
