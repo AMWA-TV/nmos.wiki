@@ -23,7 +23,8 @@ The guidance above applies to both unicast and multicast streams. However, if th
 ## Identifying Active Connections
 
 In order to populate the ‘subscription’ attribute of IS-04 Senders and Receivers, the Connection Management API includes keys for ‘sender_id’ and ‘receiver_id’ in its staged parameters. These should be used to signal that a Sender or Receiver is being connected to another NMOS compatible Sender or Receiver.
-Support For Legacy IS-04 Connection Management
+
+## Support For Legacy IS-04 Connection Management
 
 The Connection Management API supersedes the now deprecated method of updating the ‘target’ resource on Node API Receivers in order to establish connections. The two methods of operation are likely to co-exist until Version 2.0 of IS-04. As such the following best practice should be followed when both are in use:
 
