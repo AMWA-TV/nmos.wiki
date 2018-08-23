@@ -48,14 +48,14 @@ The Connection Management API should be advertised as a ‘control’ endpoint w
 
 Example: The ‘controls’ attribute of a single NMOS Device
 
-...
+```
 "controls": [
   {
     "type": "urn:x-nmos:control:sr-ctrl/v1.0",
     "href": "http://192.168.10.3/x-nmos/connection/v1.0/"
   }
 ]
-...
+```
 
 Note as above that the API version is included in the ‘type’, and in the ‘href’. As new versions of the Connection Management API are published, further control endpoints may be advertised for Devices which support multiple versions simultaneously.
 
