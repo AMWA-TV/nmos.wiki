@@ -2,7 +2,7 @@ Please refer to the [Generic API Client](Generic-API-Client) page as a starting 
 
 This guide assumes that the Senders and Receivers used by IS-05 have already been discovered, most likely by using the IS-04 mechanisms described [here](IS-04-Client).
 
-## Basic Guide
+## Basic Guide to Making a Connection
 1. If required, set the transport parameters (IP addresses, port etc) on the Sender IS-05 API in the /staged endpoint.
 2. Activate the changes to the Sender transport files. If desired, this can be done in the same PATCH request as step 1.
 3. Download the SDP from the /transportfile endpoint of the sender.
