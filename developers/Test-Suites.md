@@ -10,3 +10,6 @@ In addition, the following may be useful for testing SDP files:
 | Test Suite |
 | ---------- |
 | [Streampunk/sdpoker](https://github.com/Streampunk/sdpoker) |
+
+## Joint Reference Implementation
+A [joint reference implementation VM](https://github.com/bbc/nmos-joint-ri) has been developed that demonstrates the operation of IS-04/05 together along with a registry, to serve both as example behaviour and a mock device for API clients.
