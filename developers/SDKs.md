@@ -5,5 +5,8 @@ Note that inclusion on this page is not an endorsement or a guarantee of conform
 | Library | Language | Specification(s) |
 | ------- | -------- | ---------------- |
 | [sony/nmos-cpp](https://github.com/sony/nmos-cpp) | C++ | IS-04, IS-05 |
-| [bbc/nmos-common](https://github.com/bbc/nmos-common) | Python | IS-04 |
+| [bbc/nmos-common](https://github.com/bbc/nmos-common) | Python | IS-04/05 |
+| [bbc/nmos-node](https://github.com/bbc/nmos-node) | Python | IS-04 |
+| [bbc/nmos-query](https://github.com/bbc/nmos-query) | Python | IS-04 |
+| [bbc/nmos-registration](https://github.com/bbc/nmos-registration) | Python | IS-04 |
 | [bbc/nmos-device-connection-management-ri](https://github.com/bbc/nmos-device-connection-management-ri) | Python | IS-05 |
