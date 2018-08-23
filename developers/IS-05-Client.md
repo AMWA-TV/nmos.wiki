@@ -10,7 +10,7 @@ This guide assumes that the Senders and Receivers used by IS-05 have already bee
 5. Perform or schedule an activation. This can be done in the same PATCH request as step 4.
 6. If performing a scheduled activation, check back after the activation was due to complete to ensure the Sender is in the expected state.
 
-### Uni-cast Streams
+### Unicast Streams
 The guidance above applies to both unicast and multicast streams. However, if the stream is unicast, the sender must be supplied with the address of the receiver during step one using the "receiver_ip" transport parameter. If the receiver is an NMOS device, the "receiver_id" field should also be populated with the UUID of the receiver as recorded in the IS-04 registry.
 
 ## Best Practice
