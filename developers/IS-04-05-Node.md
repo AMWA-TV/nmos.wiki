@@ -48,7 +48,7 @@ The Connection Management API should be advertised as a ‘control’ endpoint w
 
 Example: The ‘controls’ attribute of a single NMOS Device
 
-```
+```json
 "controls": [
   {
     "type": "urn:x-nmos:control:sr-ctrl/v1.0",
