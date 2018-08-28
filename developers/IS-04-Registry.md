@@ -17,6 +17,7 @@ Query APIs can be implemented on hosts with multiple network interfaces, but car
 * The specifications do not mandate that the Query API surfaces everything in the registry to everyone. For example, segmentation of studios in a facility could be achieved using the Registration and Query API interfaces, but only exposing each studio's resources in that scope. Alternatively (and perhaps more likely) a control system may provide this segmentation facility.
 * Permit configuration of the 'garbage collection' interval for missed heartbeats. Some systems may prefer a longer interval before removing Nodes which are failing to heartbeat from the registry. This could provide time to alert a user to the issue such that they could resolve it and avoid an outage.
 * Support multiple versions of the specification at once. This permits seamless upgrades of facilities as-per the [Upgrade Path](https://github.com/AMWA-TV/nmos-discovery-registration/blob/v1.2.x/docs/6.0.%20Upgrade%20Path.md)
+* Ensure that system clocks are synchronised on clustered registries as this may cause issues with certain forms of replication or with garbage collection timers.
 
 ## Adding Value
 
