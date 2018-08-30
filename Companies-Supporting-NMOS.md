@@ -1,6 +1,6 @@
 # Implementations
 
-Note that inclusion on this page is not an endorsement or a guarantee of conformance to the specifications. These lists are unlikely to be exhaustive, however we are happy to accept additions via GitHub issues.
+Note that inclusion on this page is not an endorsement by AMWA or a guarantee of conformance to the specifications. These lists are unlikely to be exhaustive, however we are happy to accept additions via GitHub issues.
 
 ## Open Source & Freeware
 
