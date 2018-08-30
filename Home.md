@@ -12,7 +12,9 @@ Developers and users not only need to have access to the specifications, they al
 
 _Work in progress_ 
 
-Information about finding the NMOS specifications, about available implementations and tools, and guidance for developers and end users.
+* Information about finding the NMOS specifications
+* Information about available implementations, tools and other resources
+* Guidance for developers and users on implementing/integrating the NMOS specifications.
 
 # How to find what you are looking for
 
