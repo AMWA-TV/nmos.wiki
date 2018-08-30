@@ -1,6 +1,8 @@
 # Implementations
 
-Note that inclusion on this page is not an endorsement by AMWA or a guarantee of conformance to the specifications. These lists are unlikely to be exhaustive, however we are happy to accept additions via GitHub issues.
+This page lists open source, free and commercial implementations of NMOS specifications from AMWA members. It is unlikely to be complete, and AMWA does not make any guarantees of conformance.
+
+To have an implementation added, please submit a GitHub issue.
 
 ## Open Source & Freeware
 
@@ -12,9 +14,14 @@ Note that inclusion on this page is not an endorsement by AMWA or a guarantee of
 | [Sony NMOS-JS](https://github.com/sony/nmos-js) | Javascript | Apache 2.0 | IS-04 and IS-05 partial client |
 | [Streampunk Media Ledger](https://github.com/Streampunk/ledger) | Javascript (NodeJS)  | Apache 2.0 | IS-04 v1.0 APIs |
 
+Note that inclusion in this list is not an endorsement by AMWA or a guarantee of conformance to the specifications.
+
 ## Commercial Hardware & Software
 
-We are currently identifying how best to highlight commercial implementations of the NMOS specifications which are available to purchase.
+This section will list commercial implementations of the NMOS specifications available from AMWA members. It will include information about which NMOS specifications, versions and features are supported, and provide links to the manufacturer's product pages.
+
+Note that inclusion in this list is not an endorsement by AMWA or a guarantee of conformance to the specifications.
+
 
 # Incubator Participants
 
