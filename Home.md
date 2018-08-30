@@ -4,13 +4,13 @@ _Disclaimer: This wiki is still work in progress!_
 
 AMWA's Networked Media Open Specifications are helping the professional media industry move towards an interoperable all-IP future. Standards such as SMPTE ST 2110 specify how media can be transported between devices over managed networks, but don't cover how the devices can be discovered and connected.  That's where NMOS comes in, with AMWA IS-04, IS-05 and IS-06 providing that functionality.
 
-# Purpose of this wiki
+# Purpose and scope of this wiki
+
+_Work in progress_ 
 
 Developers and users not only need to have access to the specifications, they also need to know how to work with them. So this Wiki provides resources to help with procurement, with configuration and with development.
 
-# Scope of this wiki
-
-_Work in progress_ 
+This wiki includes:
 
 * Information about finding the NMOS specifications
 * Information about available implementations, tools and other resources
