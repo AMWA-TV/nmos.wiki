@@ -24,9 +24,9 @@ Note that inclusion in this list is not an endorsement by AMWA or a guarantee of
 
 _The following table is a placeholder_
 
-| Company | Product (link) | Supported Specs+versions | Comments |
-| ------- | -------------- | ------------------------ | ---------|
-| Acme Co |  [Acme 1](https://en.wikipedia.org/wiki/Acme_Corporation#/media/File:Box_of_%22ACME_EXPLOSIVE_TENNIS_BALLS%22_(screencap).jpg)              | IS-04 v1.2, IS-05 v1.0, IS-06 v1.0 | Fictional |
+| Company | Product (link) | Supported Specifications | Comments |
+| ------- | -------------- | ------------------------ | -------- |
+| Acme Co |  [Acme 1](https://en.wikipedia.org/wiki/Acme_Corporation#/media/File:Box_of_%22ACME_EXPLOSIVE_TENNIS_BALLS%22_(screencap).jpg)              | - IS-04 v1.0 to v1.2<br>- IS-05 v1.0<br>- IS-06 v1.0 | - Requires firmware version 5.6+<br>- Fictional |
 
 # Incubator Participants
 
