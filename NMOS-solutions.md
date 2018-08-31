@@ -22,6 +22,11 @@ This section will list commercial implementations of the NMOS specifications ava
 
 Note that inclusion in this list is not an endorsement by AMWA or a guarantee of conformance to the specifications.
 
+_The following table is a placeholder_
+
+| Company | Product (link) | Supported Specs+versions | Comments |
+| ------- | -------------- | ------------------------ | ---------|
+| Acme Co |  [Acme 1](https://en.wikipedia.org/wiki/Acme_Corporation#/media/File:Box_of_%22ACME_EXPLOSIVE_TENNIS_BALLS%22_(screencap).jpg)              | IS-04 v1.2, IS-05 v1.0, IS-06 v1.0 | Fictional |
 
 # Incubator Participants
 
