@@ -27,5 +27,5 @@ Development of test suites to enable authoritative testing of implementations is
 
 ## Open Source & Freeware Implementations
 
-There are several open source or freeware implementations known to exist which may be of use for testing or implementing systems. These can be found with the [Companies Supporting NMOS](Companies-Supporting-NMOS).
+There are several open source or freeware implementations known to exist which may be of use for testing or implementing systems. These can be found with [NMOS Solutions](NMOS-solutions) page.
 
