@@ -61,7 +61,7 @@ Note that some specifications are in private repos in their early stages.  These
 
 ## Where can I find an implementation?
 
-As well as proprietary implementations, several open-source implementations of IS-04 and IS-05 are available.  See the page on [Companies Supporting NMOS](Companies-Supporting-NMOS) for up-to-date information. At the time of writing this, they all use the Apache 2.0 license, which matches the NMOS specifications themselves.
+As well as proprietary implementations, several open-source implementations of IS-04 and IS-05 are available.  See the page on [NMOS Solutions](NMOS-solutions) for up-to-date information. At the time of writing this, they all use the Apache 2.0 license, which matches the NMOS specifications themselves.
 
 If you have an implementation you would like added, please create an issue against this repository indicating where it is available from.
 
@@ -206,7 +206,7 @@ This is discussed further in the [Technical Overview].
 
 [Glossary]: Glossary "Glossary"
 
-[Companies Supporting NMOS]: Companies-Supporting-NMOS "Companies Supporting NMOS"
+[NMOS Solutions]: NMOS-Solutions "NMOS Solutions"
 
 [Incubator rules]: http://www.amwa.tv/projects/nmi/AMWA_NMOS_Rules_v2.11.pdf "AMWA Networked Media Incubator rules"
 
