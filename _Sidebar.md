@@ -2,7 +2,7 @@
 
 * [Home](Home)
 * [Introduction to NMOS](Introduction-to-NMOS)
-* [Companies Supporting NMOS](Companies-Supporting-NMOS)
+* [NMOS Solutions](NMOS-solutions)
 * [Glossary](Glossary)
 * [FAQ](FAQ)
 * [Further Information](Further-Information)
