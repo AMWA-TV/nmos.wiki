@@ -22,7 +22,7 @@ This section will list commercial implementations of the NMOS specifications ava
 
 Note that inclusion in this list is not an endorsement by AMWA or a guarantee of conformance to the specifications.
 
-_The following table is a placeholder._
+_The following table is still being populated by the AMWA community._
 
 | Company | Product | Supported Specifications | Comments |
 | ------- | -------------- | ------------------------ | -------- |
