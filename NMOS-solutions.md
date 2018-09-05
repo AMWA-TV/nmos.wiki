@@ -18,16 +18,18 @@ Note that inclusion in this list is not an endorsement by AMWA or a guarantee of
 
 # Commercial Hardware & Software
 
-This section will list commercial implementations of the NMOS specifications available from AMWA members. It will include information about which NMOS specifications, versions and features are supported, and provide links to the manufacturer's product pages.
+This section will list commercial implementations of the NMOS specifications available from AMWA members. It will include information about which NMOS specifications, versions and features are supported, and provide links to the manufacturer's product pages. (Note to manufacurers: the linked product page must include information about NMOS support!)
 
 Note that inclusion in this list is not an endorsement by AMWA or a guarantee of conformance to the specifications.
 
 _The following table is still being populated by the AMWA community._
 
+
 | Company | Product | Supported Specifications | Comments |
 | ------- | -------------- | ------------------------ | -------- |
-| Atos | [BNCS](https://atos.net/en/industries/media/broadcast-network-control-system) | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast Control & Monitoring System | 
-| BFE | [SILKNET](https://bfe.tv/en/solutions-products/control-monitoring-systems/ksc-silknet/) | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast SDN Controller | 
+| Atos | tbc | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast Control & Monitoring System | 
+| BFE | [SILKNET](https://bfe.tv/en/solutions-products/control-monitoring-systems/ksc-silknet/) | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast SDN Controller |
+| Riedel | tbc | IS-04 v1.2 <br/> IS-05 v1.0 | IP Gateway device |
 
 
 # Incubator Participants
