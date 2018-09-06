@@ -16,7 +16,7 @@ _This page started life on [GitHub Pages](https://amwa-tv.github.io/nmos/branche
 * [Does NMOS work in the cloud?](#does-nmos-work-in-the-cloud)
 * [Why does NMOS deal with only individual elemental Flows?](#why-does-nmos-deal-with-only-individual-elemental-flows)
 * [Why does NMOS deal with only uncompressed Flows?](#why-does-nmos-deal-with-only-uncompressed-flows)
-* [How does my company / project show its USPs?](#how-does-my-company--project-show-its-usps)
+* [How does my company / project show its Unique Selling Points?](#how-does-my-company--project-show-its-unique-selling-points)
 * [If the “O” in NMOS means “open”, why are Incubator workshops closed?](#if-the-o-in-nmos-means-open-why-are-incubator-workshops-closed)
 * [What is "NMOS compliant/certified"?](#what-is-nmos-compliantcertified)
 * [Can I be sure that I won't be subject to patent fees/litigation if I implement NMOS?](#can-i-be-sure-that-i-wont-be-subject-to-patent-feeslitigation-if-i-implement-nmos)
@@ -115,7 +115,7 @@ Also a future "grouping" specification will allow applications to deal with mult
 Again, **it doesn't have to.** See the question about RTP above.
 
 
-## How does my company / project show its USPs?
+## How does my company / project show its Unique Selling Points?
 
 SDI has allowed users to choose between vendors based on the functionality, features and performance of their devices (amongst other factors), and be sure that they will interoperate correctly, rather than have to think about "box X will work with box Y but not box Z".
 
