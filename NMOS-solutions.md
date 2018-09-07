@@ -29,6 +29,8 @@ _The following table is still being populated by the AMWA community._
 | ------- | -------------- | ------------------------ | -------- |
 | Atos | tbc | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast Control & Monitoring System | 
 | BFE | [SILKNET](https://bfe.tv/en/solutions-products/control-monitoring-systems/ksc-silknet/) | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast SDN Controller |
+| Embrionix | tbc |  IS-04 v1.2 <br/> IS-05 v1.0 | IP Gateway converters |
+| Macnica | [VIPA](https://www.macnicatech.com/products/VIPA_PCIeCard) | tbc | General purpose Video IP Accelerator.<br/> IP Gateway,  Multi-channel capture processing and playout of ST2110 streams. |
 | Riedel | tbc | IS-04 v1.2 <br/> IS-05 v1.0 | IP Gateway device |
 | Tektronix, Inc | [PRISM](https://www.tek.com/prism-media-monitoring-and-analysis-platform) | IS-04 v1.2 <br/> IS-05 v1.0 | Hybrid IP/SDI Monitoring Instrument. |
 
