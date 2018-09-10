@@ -1,5 +1,7 @@
 Please refer to the [Generic API Server](Generic-API-Server) page as a starting point before considering the specifics below.
 
+A list of open source IS-04 registry implementations which may be of use when developing a Node is available from the [NMOS Solutions](NMOS-solutions) page.
+
 ## Basic Guide
 
 1. Expose an IS-04 Node API and IS-05 Connection API from a suitable port on your host (preferably 80 for HTTP and 443 for HTTPS)
