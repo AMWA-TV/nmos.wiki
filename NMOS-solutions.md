@@ -10,8 +10,8 @@ To have an implementation added, please submit a GitHub issue including the info
 | ---- | -------- | ------- | ----------- |
 | [BBC R&D NMOS Joint RI](https://github.com/bbc/nmos-joint-ri) |  Python | Apache 2.0  | IS-04 and IS-05 registry and APIs (used as reference in AMWA workshops). |
 | [Riedel NMOS Explorer](https://myriedel.riedel.net/en/downloads/) | N/A | Freeware | IS-04 and IS-05 client application for Windows and Linux |
-| [Sony NMOS-CPP](https://github.com/sony/nmos-cpp) | C++  | Apache 2.0 | IS-04 and IS-05 registry and APIs |
-| [Sony NMOS-JS](https://github.com/sony/nmos-js) | Javascript | Apache 2.0 | IS-04 and IS-05 partial client |
+| [Sony nmos-cpp](https://github.com/sony/nmos-cpp) | C++  | Apache 2.0 | IS-04 and IS-05 API implementations, registry and node applications |
+| [Sony nmos-js](https://github.com/sony/nmos-js) | Javascript | Apache 2.0 | IS-04 and IS-05 web-based client application |
 | [Streampunk Media Ledger](https://github.com/Streampunk/ledger) | Javascript (NodeJS)  | Apache 2.0 | IS-04 v1.0 APIs |
 
 Note that inclusion in this list is not an endorsement by AMWA or a guarantee of conformance to the specifications.
