@@ -29,11 +29,25 @@ UUIDs are used throughout the NMOS data model, and can be generated in a number 
 
 ### Multiple Network Interfaces
 
-Guidance coming shortly...
+Some Node implementations may find it useful to expose their APIs via multiple network interfaces. In particular this may be true for Nodes which do not have a separate management or control network connection, but do have two media network connections intended for operation with SMPTE 2022-7. When operating in this mode, the following guidance may be useful for implementers:
+
+* Node APIs should expose identical JSON representations via any interfaces which they are bound to. A Node's '/self' resource in IS-04 cannot for example expose a different 'href' when viewed from one network interface versus another. Within the '/self' resource, the 'href' is deprecated and instead use of the 'endpoints' array which permits specifying multiple interface addresses is preferred. This condition ensures that any IS-04 resource with a given ID has identical attributes no matter which interface it is viewed from.
+
+* When populating IS-04's Node 'services' or Device 'controls' arrays, a Node may list multiple entries for the same service or control 'type' with differing 'href' attributes. This can be used (for example) to signal from IS-04 that an IS-05 API is available via two different network interfaces.
+
+* When interacting with a registry from a Node with multiple interfaces it is recommended that the Node only interacts with a single Registration API at any one time. The Node may use a fallback Registration API which is available via a different network interface in the case of a link failure, but it should not interact with two Registration API instances at the same time. The single exception to this rule is where a system is being deployed with two independent registries on two separate networks which the Node has access to. In this case a Node may be required to maintain a registration in two places at once. This exception should only be permitted if the Node has been explicitly configured in this way.
 
 ### Mixed Version Registries
 
-Guidance coming shortly...
+Some Node implementations may be developed to simultaneously support a range of versions of the IS-04 specification in order to ensure maximal interoperability. Where this is the case, the following guidelines should assist with implementations of Registration API interactions:
+
+* When a Node first comes online, it is recommended that it defaults to registering using the highest common API version supported by both the Node and any visible registries.
+
+* Once a Node has registered with a registry, it should continue to carry out transactions using the same API version, even if the registry begins to advertise a new higher API version which the Node also supports. The Node should only transition to using this new preferred API version if it is explicitly requested to do so (perhaps via a reboot).
+
+* When transitioning between being registered at one API version to being registered at another, a Node must first ensure all of its existing resources have been removed from the registry (via HTTP DELETE) in order to ensure it is not registered using multiple conflicting versions at the same time. The same requirement applies whether this transition is being performed against a single Registration API instance, or between two separate Registration API instances available via the network.
+
+* A Node implementer may choose to provide the option to lock the Node's Registration API interactions to a specific version such that dynamic transitions may be limited in a production environment.
 
 ## Testing Unicast Discovery
 
