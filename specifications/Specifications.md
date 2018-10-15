@@ -16,6 +16,7 @@ Some parts of NMOS specifications are optional, for example support for advanced
 
 The formal specifications share a number of common type definitions which identify constraints or capabilities. These are held separately in order to support extensibility:
 
-* [AMWA NMOS Parameter Registers](https://github.com/AMWA-TV/nmos-parameter-registers)
+* AMWA NMOS Parameter Registers: [repo](https://github.com/AMWA-TV/nmos-parameter-registers) [doc](https://amwa-tv.github.io/nmos-parameter-registers)
+
 
 
