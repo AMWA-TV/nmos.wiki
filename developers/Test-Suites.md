@@ -2,7 +2,8 @@ The following test suites are known to exist for confirming implementations' adh
 
 | Test Suite | Specifications |
 | ---------- | -------------- |
-| [RiedelCommunications/test-nmos-is0405](https://github.com/RiedelCommunications/test-nmos-is0405) | IS-04 v1.x,  IS-05 v1.0 |
+| [bbc/nmos-testing](https://github.com/bbc/nmos-testing) | IS-04 v1.x, IS-05 v1.x, IS-06 v1.x, IS-07 v1.x |
+| [RiedelCommunications/test-nmos-is0405](https://github.com/RiedelCommunications/test-nmos-is0405) | IS-04 v1.x,  IS-05 v1.x |
 | [Streampunk/zenmos](https://github.com/Streampunk/zenmos) | IS-04 v1.x |
 
 In addition, the following tools may be useful for testing related standards and specifications:
