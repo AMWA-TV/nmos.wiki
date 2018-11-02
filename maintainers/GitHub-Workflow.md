@@ -79,7 +79,7 @@ Once a repo is made public (which can happen while it's still a Work In Progress
   * This will make sense shortly.
 * Copy the Makefile and scripts from the gh-pages branch a previous spec repo.
   * [IS-05](https://github.com/AMWA-TV/nmos-device-connection-management) is a good one to use
-    (don't use IS-04 as that ).
+    (don't use IS-04 as that includes extra code to cope with multiple versions of RAML).
   * Edit repo-settings.sh and README.md to correspond to your Specification
   * We hope to provide a template for new repos that will make all this easier.
 * Follow the instructions in the README.md on the gh-pages branch, i.e.:
