@@ -1,5 +1,7 @@
 We make use of some common practice for branch and tag naming in order to maintain consistency between specifications and to ease development of tools which depend upon them (such as test suites and documentation rendering).
 
+_Note: we are setting up a template repo (nmos-template) to help with this. [Watch this space](https://amwa-tv.github.io/nmos-template)._
+
 ## Branches
 
 The following patterns are used for Git branches:
@@ -102,3 +104,4 @@ The following diagram shows the above for some of the example workflow:
 After preparing a release, or starting a new work in progress, please contact AMWA HQ with details of the updated links
 that should appear on <https://www.amwa.tv/projects/interface_specifications.shtml>, 
 both for the repo and the documentation. See [BCP-001.1](https://amwa.tv/projects/BCP-001.shtml) for more details.
+
