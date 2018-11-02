@@ -50,3 +50,7 @@ A typical workflow over the lifetime of a specification is outlined below:
 *   Further new features are added to the ‘v1.1-dev’ branch.
 *   ‘v1.1-dev’ renamed to v1.1.x’ and a tag created called ‘v1.1’.
 *   ‘v2.0-dev’ branch created at the top of ‘v1.1.x’ for new development work on a breaking change.
+
+The following diagram shows this workflow, as well as the AMWA specification process (see [BCP-001.1](https://amwa.tv/projects/BCP-001.shtml)):
+
+![NMOS specs versions git branches](maintainers/images/nmos-specs-versions-git-branches.png )
