@@ -38,6 +38,7 @@ Specification maintainers are permitted to ‘backport’ these fixes onto earli
 Changes should only be applied directly to a ‘.x’ branch (rather than first applying to a ‘-dev’ branch) if they are not applicable to any future versions of the specification. Please check that any pull requests made against the repository will merge into the correct branch before approving them. GitHub branch protection rules should be used to help to enforce these rules.
 
 A typical workflow over the lifetime of a specification is outlined below:
+
 *   Repository created and ‘master’ branch renamed to ‘v1.0-dev’.
 *   Development work carried out.
 *   ‘v1.0-dev’ renamed to ‘v1.0.x’, a tag created called ‘v1.0’
@@ -53,4 +54,43 @@ A typical workflow over the lifetime of a specification is outlined below:
 
 The following diagram shows this workflow, as well as the AMWA specification process (see [BCP-001.1](https://amwa.tv/projects/BCP-001.shtml)):
 
-![NMOS specs versions git branches](maintainers/images/nmos-specs-versions-git-branches.png )
+![NMOS specs versions git branches](maintainers/images/nmos-specs-versions-git-branches.png)
+
+## Maintaining GitHub Pages
+
+We use <https://amwa-tv.github.io/> to provide HTML-rendered versions of documentation, RAML and JSON schemas
+for NMOS Specifications. See [here](https://amwa-tv.github.io/nmos) for a list. 
+These should be rendered for all the v#.#-dev and v#.#.x branches and for all release tags. 
+Fortunately we have some scripts to automate this for repos that follow the patterns used by IS-04/05/06/07. 
+These scripts make use of a special gh-pages branch for this purpose. 
+They make the following assumptions:
+
+- The Specification uses RAML and JSON Schema, JSON examples of REST calls, and Markdown documentation
+- RAML files are in APIs/ with extension '.raml'
+- Schemas are in APIs/schemas with extension '.json'
+- JSON examples in examples/, with extensions '.json'
+- Documents are in docs/, with file names starting '#.#. ' and ending '.md'
+
+Once a repo is made public (which can happen while it's still a Work In Progress), this is what should happen:
+
+* Create a gh-pages branch.
+  * The repo should then be set to build from this branch. You can check this in its Settings.
+* Delete all files in the gh-pages branch.
+  * This will make sense shortly.
+* Copy the Makefile and scripts from the gh-pages branch a previous spec repo.
+  * [IS-05](https://github.com/AMWA-TV/nmos-device-connection-management) is a good one to use
+    (don't use IS-04 as that ).
+  * Edit repo-settings.sh and README.md to correspond to your Specification
+  * We hope to provide a template for new repos that will make all this easier.
+* Follow the instructions in the README.md on the gh-pages branch, i.e.:
+  * make distclean # clears out everything unwanted
+  * make build-tools # installs raml2html and jsonlint
+  * make  # this checks out each important branch and tag in turn, renders RAML, creates indexes and makes a doc tree.
+  * make push # this updates gh-pages which in turn triggers a rebuild on GitHub's server
+* After committing, making tag releases etc:
+  * make clean # clears the old doc tree
+  * make
+  * make push
+* As this is quite complicated, we hope to have this automated on a web-based CI system in the future.
+  
+
