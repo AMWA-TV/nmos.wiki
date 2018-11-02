@@ -83,14 +83,14 @@ Once a repo is made public (which can happen while it's still a Work In Progress
   * Edit repo-settings.sh and README.md to correspond to your Specification
   * We hope to provide a template for new repos that will make all this easier.
 * Follow the instructions in the README.md on the gh-pages branch, i.e.:
-  * make distclean # clears out everything unwanted
-  * make build-tools # installs raml2html and jsonlint
-  * make  # this checks out each important branch and tag in turn, renders RAML, creates indexes and makes a doc tree.
-  * make push # this updates gh-pages which in turn triggers a rebuild on GitHub's server
+  * ``make distclean`` clears out everything unwanted
+  * ``make build-tools`` installs raml2html and jsonlint
+  * ``make`` checks out each important branch and tag in turn, renders RAML, creates indexes and makes a doc tree.
+  * ``make push`` updates gh-pages which in turn triggers a rebuild on GitHub's server
 * After committing, making tag releases etc:
-  * make clean # clears the old doc tree
-  * make
-  * make push
+  * ``make clean`` clears the old doc tree
+  * ``make``
+  * ``make push``
 * As this is quite complicated, we hope to have this automated on a web-based CI system in the future.
   
 
