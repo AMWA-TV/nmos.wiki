@@ -92,5 +92,9 @@ Once a repo is made public (which can happen while it's still a Work In Progress
   * ``make``
   * ``make push``
 * As this is quite complicated, we hope to have this automated on a web-based CI system in the future.
+
+The following diagram shows the above for some of the example workflow:
+
+![NMOS specs versions git branches](maintainers/images/nmos-specs-versions-git-branches-gh-pages.png)
   
 
