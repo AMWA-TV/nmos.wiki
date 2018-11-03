@@ -1,5 +1,8 @@
 We make use of some common practice for branch and tag naming in order to maintain consistency between specifications and to ease development of tools which depend upon them (such as test suites and documentation rendering).
 
+[This NMOS template specification](https://github.com/AMWA-TV/nmos-template) uses this practice, 
+and can be useful when creating a new specification repo.
+
 ## Branches
 
 The following patterns are used for Git branches:
@@ -13,7 +16,7 @@ Branches ending in ‘.x’ are used for published versions of specifications wh
 
 Branches ending in ‘-dev’ are under active development and are used for work in progress on the next major or minor version of the specification.
 
-We do not typically make use of the ‘master’ branch. This can be deleted from specification repositories, and the default branch set to the most recent ‘.x’ branch.
+We do not make use of the 'master' branch.  This should be deleted from specification depositories, and the default branch set to the most recent ‘.x’ branch.
 
 ## Tagging Releases
 
@@ -35,11 +38,12 @@ All specification development (including feature addition, bug fixes and documen
 
 Specification maintainers are permitted to ‘backport’ these fixes onto earlier versions of the specification if they do not constitute a feature addition or breaking change as-per the semantic versioning policy (typically bug fixes and documentation updates). In order to do this, each relevant Git commit can then be ‘cherry-picked’ using Git at the command line onto any earlier ‘.x’ branches which they are relevant to.
 
-Changes should only be applied directly to a ‘.x’ branch (rather than first applying to a ‘-dev’ branch) if they are not applicable to any future versions of the specification. Please check that any pull requests made against the repository will merge into the correct branch before approving them. GitHub branch protection rules should be used to help to enforce these rules.
+Changes should only be applied directly to a ‘.x’ branch (rather than first applying to a ‘-dev’ branch) if they are not applicable to any future versions of the specification. Please check that any pull requests made against the repository will merge into the correct branch before approving them. GitHub branch protection rules should be used to help enforce this.
 
 A typical workflow over the lifetime of a specification is outlined below:
 
 *   Repository created and ‘master’ branch renamed to ‘v1.0-dev’.
+    * Or start by copying the template at <https://github.com/AMWA-TV/nmos-template>, which has this default.
 *   Development work carried out.
 *   ‘v1.0-dev’ renamed to ‘v1.0.x’, a tag created called ‘v1.0’
     *   A GitHub release may also be made, especially to support AMWA’s publishing a Specification.
@@ -59,11 +63,15 @@ The following diagram shows this workflow, as well as the AMWA specification pro
 ## Maintaining GitHub Pages
 
 We use <https://amwa-tv.github.io/> to provide HTML-rendered versions of documentation, RAML and JSON schemas
-for NMOS Specifications. See [here](https://amwa-tv.github.io/nmos) for a list. 
+for NMOS Specifications. 
 These should be rendered for all the v#.#-dev and v#.#.x branches and for all release tags. 
 Fortunately we have some scripts to automate this for repos that follow the patterns used by IS-04/05/06/07. 
-These scripts make use of a special gh-pages branch for this purpose. 
-They make the following assumptions:
+These scripts make use of a special gh-pages branch for this purpose. They prepare a tree of documentation
+that is rendered by GitHub (using Jekyll) and served.
+
+All GitHub pages are public, but we only provide public links to them when the repos themselves are made public (which can happen while it's still a Work In Progress). See [here](https://amwa-tv.github.io/nmos) for a list. 
+
+The scripts require that:
 
 - The Specification uses RAML and JSON Schema, JSON examples of REST calls, and Markdown documentation
 - RAML files are in APIs/ with extension '.raml'
@@ -71,26 +79,39 @@ They make the following assumptions:
 - JSON examples in examples/, with extensions '.json'
 - Documents are in docs/, with file names starting '#.#. ' and ending '.md'
 
-Once a repo is made public (which can happen while it's still a Work In Progress), this is what should happen:
 
-* Create a gh-pages branch.
+If you set up a repo from the template at <https://github.com/AMWA-TV/nmos-template> 
+you will have the gh-pages branch and scripts. 
+
+For an existing repo:
+* Create a gh-pages branch
   * The repo should then be set to build from this branch. You can check this in its Settings.
-* Delete all files in the gh-pages branch.
-  * This will make sense shortly.
-* Copy the Makefile and scripts from the gh-pages branch a previous spec repo.
-  * [IS-05](https://github.com/AMWA-TV/nmos-device-connection-management) is a good one to use
-    (don't use IS-04 as that ).
-  * Edit repo-settings.sh and README.md to correspond to your Specification
-  * We hope to provide a template for new repos that will make all this easier.
+* Delete all files in the gh-pages branch (this will make sense shortly!)
+* Copy Makefile, *.sh, intro.md and README.md from the gh-pages branch of the template repo 
+  at <https://github.com/AMWA-TV/nmos-template>
+
+In any case:
+* Edit repo-settings.sh, intro.md and README.md to correspond to your Specification
 * Follow the instructions in the README.md on the gh-pages branch, i.e.:
   * ``make distclean`` clears out everything unwanted
   * ``make build-tools`` installs raml2html and jsonlint
   * ``make`` checks out each important branch and tag in turn, renders RAML, creates indexes and makes a doc tree.
   * ``make push`` updates gh-pages which in turn triggers a rebuild on GitHub's server
-* After committing, making tag releases etc:
-  * ``make clean`` clears the old doc tree
-  * ``make``
-  * ``make push``
-* As this is quite complicated, we hope to have this automated on a web-based CI system in the future.
+
+Then after committing, making tag releases etc:
+* ``make clean`` clears the old doc tree
+* ``make``
+* ``make push``
+
+As this is quite complicated, we hope to have this automated on a web-based CI system in the future.
+
+The following diagram shows the above for some of the example workflow:
+
+![NMOS specs versions git branches](maintainers/images/nmos-specs-versions-git-branches-gh-pages.png)
   
+## Keeping amwa.tv up to date
+
+After preparing a release, or starting a new work in progress, please contact AMWA HQ with details of the updated links
+that should appear on <https://www.amwa.tv/projects/interface_specifications.shtml>, 
+both for the repo and the documentation. See [BCP-001.1](https://amwa.tv/projects/BCP-001.shtml) for more details.
 
