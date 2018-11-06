@@ -16,7 +16,7 @@ Branches ending in ‘.x’ are used for published versions of specifications wh
 
 Branches ending in ‘-dev’ are under active development and are used for work in progress on the next major or minor version of the specification.
 
-We do not make use of the 'master' branch.  This should be deleted from specification depositories, and the default branch set to the most recent ‘.x’ branch.
+We do not make use of the 'master' branch.  This should be deleted from specification repositories, and the default branch set to the most recent ‘.x’ branch.
 
 ## Tagging Releases
 
