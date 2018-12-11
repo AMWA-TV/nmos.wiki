@@ -1,6 +1,6 @@
 NMOS Specifications are created by activities within the AMWA Network Media Incubator project.
 
-To date they have been Interface Specifications, given "IS-" identifiers by AMWA.  See https://www.amwa.tv/projects/BCP-001.shtml for information about AMWA's processes.
+To date they have been Interface Specifications and Best Current Practice, given "IS-" and "BCP-" identifiers by AMWA.  See https://www.amwa.tv/projects/BCP-001.shtml for information about AMWA's processes.
 
 The formal place to check on the status of AMWA specifications is the [AMWA website](https://www.amwa.tv/specifications.shtml). However the specifications themselves are currently held in repositories on [GitHub](https://github.com/AMWA-TV/nmos), with HTML renders on [GitHub Pages](https://amwa-tv.github.io/nmos). 
 
