@@ -18,10 +18,10 @@
 ***
 
 ### [Specifications](Specifications)
-* [IS-04](IS-04)
-* [IS-05](IS-05)
-* [IS-06](IS-06)
-* [IS-07](IS-07)
+* [IS-04: Discovery](IS-04)
+* [IS-05: Connection Mgmt](IS-05)
+* [IS-06: Network Control](IS-06)
+* [IS-07: Event & Tally](IS-07)
 * [More...](Specifications)
 
 ***
