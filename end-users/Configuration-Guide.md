@@ -38,7 +38,7 @@ qry-api-1._nmos-query._tcp	SRV	0 0 80 query1.dns.nmos.tv.
 qry-api-1._nmos-query._tcp	TXT	"api_ver=v1.0,v1.1,v1.2" "api_proto=http" "pri=0"
 ```
 
-# Dnsmasq
+### Dnsmasq
 
 The following lines should be added to the [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) configuration file, e.g. ``/etc/dnsmasq.conf``.
 
@@ -79,3 +79,50 @@ expand-hosts
 domain=dns.nmos.tv
 ```
 
+### Windows DNS
+
+Using Windows DNS Manager, in addition to the Host (A) records, the appropriate PTR, SRV and TXT records can be created as follows.
+
+For example, at the dns.nmos.tv zone, add the following records for the Registration API.
+
+1. Pointer (PTR)
+   * Host IP address: _nmos-registration._tcp *(yes, really; the user interface is confusing here, because DNS-SD isn't the most common use-case for a PTR record)*
+   * Fully qualified domain name (FQDN): *(uneditable, but becomes)* _nmos-registration._tcp.dns.nmos.tv
+   * Host name: reg-api-1._nmos-registration._tcp.dns.nmos.tv
+2. Service Location (SRV)
+   * Domain: dns.nmos.tv
+   * Service: reg-api-1._nmos-registration
+   * Protocol: _tcp
+   * Port number: 80
+   * Host offering this service: registration1.dns.nmos.tv
+3. Text (TXT)
+   * Record name: reg-api-1._nmos-query._tcp
+   * Fully qualified domain name (FQDN): reg-api-1._nmos-registration._tcp.dns.nmos.tv
+   * Text:  
+     ```
+     api_ver=v1.0,v1.1,v1.2
+     api_proto=http
+     pri=0
+     ```
+
+Then repeat for the Query API.
+
+1. Pointer (PTR)
+   * Host IP address: _nmos-query._tcp
+   * Fully qualified domain name (FQDN): *(uneditable, but becomes)* _nmos-query._tcp.dns.nmos.tv
+   * Host name: qry-api-1._nmos-query._tcp.dns.nmos.tv
+2. Service Location (SRV)
+   * Domain: dns.nmos.tv
+   * Service: qry-api-1._nmos-query
+   * Protocol: _tcp
+   * Port number: 80
+   * Host offering this service: query1.dns.nmos.tv
+3. Text (TXT)
+   * Record name: qry-api-1._nmos-query._tcp
+   * Fully qualified domain name (FQDN): qry-api-1._nmos-query._tcp.dns.nmos.tv
+   * Text:  
+     ```
+     api_ver=v1.0,v1.1,v1.2
+     api_proto=http
+     pri=0
+     ```
