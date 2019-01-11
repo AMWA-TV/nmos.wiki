@@ -34,7 +34,7 @@ _The following table is still being populated by the AMWA community._
 | Riedel | [MicroN IP App](https://www.riedel.net/fileadmin/user_upload/800-downloads/01-Catalog-Update/Riedel_Catalog.pdf) | IS-04 v1.2 <br/> IS-05 v1.0 | IP Gateway device |
 | Ross | [Raptor](https://www.rossvideo.com/raptor) <br/> [Newt](https://www.rossvideo.com/newt) <br/> [Iggy](https://www.rossvideo.com/products-services/infrastructure/signal-processing/iggy-madi-aes67-st2110-to-madi-audio-converter/)| IS-04 v1.2 <br/> IS-05 v1.0 | IP/SDI Gateway <br/> IP/SDI/HDMI Gateway <br/> AES67 / MADI gateway |
 | Tektronix, Inc | [PRISM](https://www.tek.com/prism-media-monitoring-and-analysis-platform) | IS-04 v1.2 <br/> IS-05 v1.0 | Hybrid IP/SDI Monitoring Instrument. |
-| Mellanox | [Spectrum SN2000 Series and Spectrum-2 SN3000 Series Ethernet Switches](http://www.mellanox.com/page/ethernet_switch_overview) <br/> [Rivermax enabled Ethernet NIC Adapter cards](http://www.mellanox.com/page/products_dyn?product_family=289&mtag=rivermax) | IS-04 v1.2 <br/> IS-05 v1.0 <br/> IS-06 v1.0 | Ethernet Switch and Adapters <br/> Please contact Mellanox for a list of third-party vendors that support Rivermax
+| Mellanox | [SN2000 Series](http://www.mellanox.com/page/products_dyn?product_family=251&mtag=sn2000) <br/> [SN3000 Series](http://www.mellanox.com/page/products_dyn?product_family=280&mtag=sn3000_label) | IS-04 v1.2 <br/> IS-05 v1.0 <br/> IS-06 v1.0 | Spectrum Ethernet Switch <br/> Spectrum-2 Ethernet Switches |
 | Leader | [LS5600](https://www.leader.co.jp/en/products/broadcast/waveform/lv5600/) <br/> [LS7600](https://www.leader.co.jp/en/products/broadcast/waveform/lv7600/) | IS-04 v1.2 <br/> IS-05 v1.0 | IP and SDI Hybrid Waveform Monitor |
 
 # Incubator Participants
