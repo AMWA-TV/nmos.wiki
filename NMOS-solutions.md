@@ -32,7 +32,7 @@ _The following table is still being populated by the AMWA community._
 | Embrionix | [emFUSION](https://www.embrionix.com/product/emFUSION-6) <br/> [emVIEW](https://www.embrionix.com/product/emVIEW-7-DMI%20-%20Standalone%20IP%20Gateway%20(HDMI%20out)) <br/> tbc | IS-04 v1.2 <br/> IS-05 v1.0 | IP Gateway converters |
 | Macnica | [VIPA](https://www.macnicatech.com/products/VIPA_PCIeCard) | IS-04 v1.2 <br/> IS-05 v1.0 | General purpose Video IP Accelerator.<br/> IP Gateway,  Multi-channel capture processing and playout of ST2110 streams. |
 | Riedel | [MicroN IP App](https://www.riedel.net/fileadmin/user_upload/800-downloads/01-Catalog-Update/Riedel_Catalog.pdf) | IS-04 v1.2 <br/> IS-05 v1.0 | IP Gateway device |
-| Ross | [Raptor](https://www.rossvideo.com/raptor) <br/> [Newt](https://www.rossvideo.com/newt) | IS-04 v1.2 <br/> IS-05 v1.0 | IP/SDI Gateway <br/> IP/SDI/HDMI Gateway |
+| Ross | [Raptor](https://www.rossvideo.com/raptor) <br/> [Newt](https://www.rossvideo.com/newt) <br/> [Iggy](https://www.rossvideo.com/products-services/infrastructure/signal-processing/iggy-madi-aes67-st2110-to-madi-audio-converter/)| IS-04 v1.2 <br/> IS-05 v1.0 | IP/SDI Gateway <br/> IP/SDI/HDMI Gateway <br/> AES67 / MADI gateway |
 | Tektronix, Inc | [PRISM](https://www.tek.com/prism-media-monitoring-and-analysis-platform) | IS-04 v1.2 <br/> IS-05 v1.0 | Hybrid IP/SDI Monitoring Instrument. |
 
 
