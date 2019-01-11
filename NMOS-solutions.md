@@ -35,7 +35,7 @@ _The following table is still being populated by the AMWA community._
 | Ross | [Raptor](https://www.rossvideo.com/raptor) <br/> [Newt](https://www.rossvideo.com/newt) <br/> [Iggy](https://www.rossvideo.com/products-services/infrastructure/signal-processing/iggy-madi-aes67-st2110-to-madi-audio-converter/)| IS-04 v1.2 <br/> IS-05 v1.0 | IP/SDI Gateway <br/> IP/SDI/HDMI Gateway <br/> AES67 / MADI gateway |
 | Tektronix, Inc | [PRISM](https://www.tek.com/prism-media-monitoring-and-analysis-platform) | IS-04 v1.2 <br/> IS-05 v1.0 | Hybrid IP/SDI Monitoring Instrument. |
 | Mellanox | Spectrum SN2000 Series and Spectrum-2 SN3000 Series Ethernet Switches <br/> Rivermax enabled Ethernet NIC Adapter cards | IS-04 v1.x <br/> IS-05 v1.0 <br/> IS-06 v1.0 | Ethernet Switch and Adapters <br/> Please contact Mellanox for a list of third-party vendors that support Rivermax
-
+| Leader | LS5600 <br/> | IS-04 v1.2 <br/> IS-05 v1.0 | IP and SDI Hybrid Waveform Monitor |
 
 # Incubator Participants
 
