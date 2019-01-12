@@ -36,6 +36,7 @@ _The following table is still being populated by the AMWA community._
 | Tektronix, Inc | [PRISM](https://www.tek.com/prism-media-monitoring-and-analysis-platform) | IS-04 v1.2 <br/> IS-05 v1.0 | Hybrid IP/SDI Monitoring Instrument. |
 | Mellanox | [SN2000 Series](http://www.mellanox.com/page/products_dyn?product_family=251&mtag=sn2000) <br/> [SN3000 Series](http://www.mellanox.com/page/products_dyn?product_family=280&mtag=sn3000_label) | IS-04 v1.2 <br/> IS-05 v1.0 <br/> IS-06 v1.0 | Spectrum Ethernet Switch <br/> Spectrum-2 Ethernet Switches |
 | Leader | [LS5600](https://www.leader.co.jp/en/products/broadcast/waveform/lv5600/) <br/> [LS7600](https://www.leader.co.jp/en/products/broadcast/waveform/lv7600/) | IS-04 v1.2 <br/> IS-05 v1.0 | IP and SDI Hybrid Waveform Monitor |
+| AJA | [IPR-10G2-HDMI](https://www.aja.com/products/mini-converters/ipr-10g2-hdmi) <br/> [IPR-10G2-SDI](https://www.aja.com/products/mini-converters/ipr-10g2-sdi) <br/> [IPR-10G-HDMI](https://www.aja.com/products/mini-converters/ipr-10g-hdmi) <br/> [KONA-IP](https://www.aja.com/products/kona-ip) | IS-04 v1.2 <br/> IS-05 v1.0 | IP Converters and Interfaces |
 
 # Incubator Participants
 
