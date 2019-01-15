@@ -127,7 +127,7 @@ Then repeat for the Query API.
      pri=0
      ```
 
-## TinyDNS
+### TinyDNS
 The following is an example 'data' file for TinyDNS. Explanation of each line is provided via the comments.
 
 ```
