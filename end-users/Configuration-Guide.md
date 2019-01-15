@@ -6,7 +6,7 @@ Unicast DNS provides a more scalable discovery solution for APIs which make use 
 
 ### Linux BIND
 
-The following lines should be included in a [Linux BIND DNS](https://www.google.com/search?q=linux+bind+dns) zone file.
+The following lines should be included in a [Linux BIND DNS](https://www.google.com/search?q=linux+bind+dns) zone file. Note that '@' refers to the domain which the zone file is authoritative for (in this case dns.nmos.tv). SOA records and similar are omitted in this example.
 
 ```cl
 ; These lines indicate to clients that this server supports DNS Service Discovery
@@ -126,3 +126,44 @@ Then repeat for the Query API.
      api_proto=http
      pri=0
      ```
+
+## TinyDNS
+The following is an example 'data' file for TinyDNS. Explanation of each line is provided via the comments.
+
+```
+# SOA and related records.
+# This example uses a domain of 'dns.nmos.tv'. We recommend using a subdomain of a domain name which you control. Presumably this record is not necessary if there is a pre-existing nmos.tv SOA.
+.dns.nmos.tv:10.24.103.14
+
+# These PTR records indicate to clients that this server supports DNS Service Discovery
+^b._dns-sd._udp.dns.nmos.tv:dns.nmos.tv.
+^lb._dns-sd._udp.dns.nmos.tv:dns.nmos.tv.
+
+# These PTR records indicate to clients which service types this server may advertise.
+# Here we have one Registration API (_nmos-registration._tcp) and one Query API (_nmos-query._tcp)
+^_services._dns-sd._udp.dns.nmos.tv:_nmos-registration._tcp.dns.nmos.tv.
+^_services._dns-sd._udp.dns.nmos.tv:_nmos-query._tcp.dns.nmos.tv.
+
+# These lines result in A records the fully qualified DNS names to the IP addresses of the hosts which we'd like to discover as well as their corresponding PTR records.
++registration1.dns.nmos.tv:10.24.103.16
++query1.dns.nmos.tv:10.24.103.17
+
+# There should be one PTR record for each instance of the service you wish to advertise.
+# Here we have one Registration API (_nmos-registration._tcp) and one Query API (_nmos-query._tcp)
+^_nmos-registration._tcp.dns.nmos.tv:reg-api-1._nmos-registration._tcp.dns.nmos.tv.
+^_nmos-query._tcp.dns.nmos.tv:qry-api-1._nmos-query._tcp.dns.nmos.tv.
+
+# Next we have a SRV and a TXT record corresponding to each PTR above, first the Registration API
+# The SRV record (type 33) links the PTR name to a resolvable DNS name (see hosts entries below) and identify the port which the API runs on. It was generated using https://anders.com/projects/sysadmin/djbdnsRecordBuilder/
+# (priority and weight are optional and omitted here)
+# The TXT records (type 16) indicate additional metadata relevant to the IS-04 spec. We can't use the bulit-in tinydns TXT record type because it does the wrong thing with the multiple TXT entries required by DNS-SD. These TXT records were hand-crafted. The octal escaped values, which represent the length of each text entry, will have to be modified if the api_ver or pri changes.
+:reg-api-1._nmos-registration._tcp.dns.nmos.tv:33:\000\000\000\000\014\212\015registration1\003dns\004nmos\002tv\000
+:reg-api-1._nmos-registration._tcp.dns.nmos.tv:16:\026api_ver=v1.0,v1.1,v1.2\016api_proto=http\005pri=0
+
+# Expected new value for the TXT records for the forthcoming v1.3 of IS-04. Also arbitrarily change the "pri" for the purposes of demonstration.
+:reg-api-1._nmos-register._tcp.dns.nmos.tv:16:\033api_ver=v1.0,v1.1,v1.2,v1.3\016api_proto=http\006pri=10
+
+# Finally, the SRV and TXT for the Query API
+:qry-api-1._nmos-query._tcp.dns.nmos.tv:33:\000\000\000\000\014\212\006query1\003dns\004nmos\002tv\000
+:qry-api-1._nmos-query._tcp.dns.nmos.tv:16:\026api_ver=v1.0,v1.1,v1.2\016api_proto=http\005pri=0
+```
