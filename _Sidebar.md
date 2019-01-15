@@ -12,7 +12,7 @@
 ### [End User Guides](End-Users)
 * [System Design Guide](System-Design-Guide)
 * [Procurement Guide](Procurement-Guide)
-* [Configuration Guide](Configuration-Guide)
+* [Configuration Guide (DNS)](Configuration-Guide)
 * [More...](End-Users)
 
 ***
