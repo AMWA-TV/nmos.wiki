@@ -96,7 +96,7 @@ For example, at the dns.nmos.tv zone, add the following records for the Registra
    * Port number: 80
    * Host offering this service: registration1.dns.nmos.tv
 3. Text (TXT)
-   * Record name: reg-api-1._nmos-query._tcp
+   * Record name: reg-api-1._nmos-registration._tcp
    * Fully qualified domain name (FQDN): reg-api-1._nmos-registration._tcp.dns.nmos.tv
    * Text:  
      ```
