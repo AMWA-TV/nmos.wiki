@@ -81,6 +81,8 @@ domain=dns.nmos.tv
 
 ### Windows DNS
 
+Note: This guide does not explicitly include instructions for adding the '_services', 'b._dns-sd' and 'lb._dns-sd' PTR records as seen in other examples. These will need to be added via the same mechanism.
+
 Using Windows DNS Manager, in addition to the Host (A) records, the appropriate PTR, SRV and TXT records can be created as follows.
 
 For example, at the dns.nmos.tv zone, add the following records for the Registration API.
