@@ -9,6 +9,7 @@ To have an implementation added, please submit a GitHub issue including the info
 | Name | Language | License | Description |
 | ---- | -------- | ------- | ----------- |
 | [BBC R&D NMOS Joint RI](https://github.com/bbc/nmos-joint-ri) |  Python | Apache 2.0  | IS-04 and IS-05 registry and APIs (used as reference in AMWA workshops). |
+| [BBC R&D NMOS Web Router](https://github.com/bbc/nmos-web-router) | Javascript | Apache 2.0 | IS-04 and IS-05 web-based client application |
 | [Riedel NMOS Explorer](https://myriedel.riedel.net/en/downloads/) | N/A | Freeware | IS-04 and IS-05 client application for Windows and Linux |
 | [Sony nmos-cpp](https://github.com/sony/nmos-cpp) | C++  | Apache 2.0 | IS-04 and IS-05 API implementations, registry and node applications |
 | [Sony nmos-js](https://github.com/sony/nmos-js) | Javascript | Apache 2.0 | IS-04 and IS-05 web-based client application |
