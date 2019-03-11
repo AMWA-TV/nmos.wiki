@@ -17,7 +17,7 @@ To have an implementation added, please submit a GitHub issue including the info
 
 Note that inclusion in this list is not an endorsement by AMWA or a guarantee of conformance to the specifications.
 
-# Commercial Hardware & Software ![buy NMOS here](images/buy_NMOS_here_200w.png)
+# Commercial Hardware & Software ![buy NMOS here](images/buy_NMOS_here_100w.png)
 
 This section will list commercial implementations of the NMOS specifications available from AMWA members. It will include information about which NMOS specifications, versions and features are supported, and provide links to the manufacturer's product pages. (Note to manufacurers: the linked product page must include information about NMOS support!)
 
