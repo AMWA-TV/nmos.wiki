@@ -23,11 +23,11 @@ _This page started life on [GitHub Pages](https://amwa-tv.github.io/nmos/branche
 * [When will IS\-04 / NMOS be standardised? When is it “done”?](#when-will-is-04--nmos-be-standardised-when-is-it-done)
 * [Why does IS\-04 have connection management if there is IS\-05?](#why-does-is-04-have-connection-management-if-there-is-is-05)
 * [Why does IS\-05 use SDP? And why not <em>just</em> use SDP?](#why-does-is-05-use-sdp-and-why-not-just-use-sdp)
+* [Why doesn't IS\-xx do yyy?](#why-doesnt-is-xx-do-yyy)
 * [What is the relationship between connection management and network control?](#what-is-the-relationship-between-connection-management-and-network-control)
 * [What is the relationship between NMOS and AMWA Labs?](#what-is-the-relationship-between-nmos-and-amwa-labs)
 * [Can I use IS\-xx without having to use IS\-yy?](#can-i-use-is-xx-without-having-to-use-is-yy)
 * [How do NMOS specifications fit into the wider community activity on interoperability?](#how-do-nmos-specifications-fit-into-the-wider-community-activity-on-interoperability)
-
 
 [//]: # (ToC goes before this comment)
 
@@ -51,20 +51,17 @@ It is possible that future NMOS specs may not start with "IS".  For example "AS"
 
 For more detail on AMWA's specification process see [BCP-001].
 
-
 ## Where can I find the NMOS specifications?
 
 If you are viewing this FAQ on GitHub you already know the answer, but in case you are reading a copy, then you will find them at https://github.com/AMWA-TV/ and their corresponding documentation at https://amwa-tv.github.io/.  The NMOS specifications are in repositories / folders starting "nmos", for example https://github.com/AMWA-TV/nmos-discovery-registration is the IS-04 repo and https://amwa-tv.github.io/nmos-discovery-registration its documentation.
 
 Note that some specifications are in private repos in their early stages.  These are accessible to Incubator members (if you are a member who needs access, please contact the Incubator or activity lead).
 
-
 ## Where can I find an implementation?
 
 As well as proprietary implementations, several open-source implementations of IS-04 and IS-05 are available.  See the page on [NMOS Solutions](NMOS-solutions) for up-to-date information. At the time of writing this, they all use the Apache 2.0 license, which matches the NMOS specifications themselves.
 
 If you have an implementation you would like added, please create an issue against this repository indicating where it is available from.
-
 
 ## What is a Source, Flow, Grain, Node, Device, Sender, Receiver...?
 
@@ -80,13 +77,14 @@ An activity is underway in the Networked Media Incubator to test the performance
 
 NMOS APIs have supported use of HTTPS and WSS (secure WebSockets) since IS-04 v1.1. So far these haven't been used at Incubator workshops, but this is something we expect to happen in the reasonably near future.
 
-An project of the Networked Media Incubator is currently developing a proposal for API Security, including Confidentiality, Identification, Integrity, Authentication and Authorisation.  The group is identifying general best practice for web APIs, and considering what is required for the professional media industry.  
+An project of the Networked Media Incubator is currently developing a proposals for API Security, including Confidentiality, Identification, Integrity, Authentication and Authorisation.  These are in the AMWA BCP-003 family of documents.
 
 ## Does NMOS require multicast?
 
 **No.** This is an FPM (Frequently Propagated Misunderstanding).
 
 IS-04 specifies how NMOS API Endpoints can be found using DNS-SD. This can use either unicast or multicast DNS.
+The JT-NM's [TR-1001-1] recommendations for using SMPTE ST 2110 in engineered networks specifies use of unicast DNS-SD.
 
 Furthermore IS-04's use of DNS-SD is quite minimal – used to "bootstrap" operations.  The main part of IS-04 is based on HTTP and WebSockets, and is _independent of how the Endpoints are discovered_.
 
@@ -98,7 +96,11 @@ Generally we have been using multicast and IGMP at the Incubator workshops to da
 
 ## Does NMOS require RTP?
 
-**No.** The transport used for Flows is independent of how the Flows are discovered and how connections are made. Incubator workshops have mostly used RTP (see also the [In-stream Signalling Specification]), which corresponds to the industry's current attention on ST 2022-6 and ST 2110, but NMOS can be used with HTTP and other transport protocols. Streampunk's [Arachnid] is an example of how Grains may be transported over HTTP(S), using HTTP headers to carry identity, timestamp and other Grain attributes.
+**No.** The transport used for Flows is independent of how the Flows are discovered and how connections are made. Incubator workshops have mostly used RTP (see also the [In-stream Signalling Specification]), which corresponds to the industry's current attention on ST 2022-6 and ST 2110, but NMOS can be used with HTTP and other transport protocols. 
+
+IS-07 uses WebSockets or MQTT to transport its Flows of events.  
+
+ Streampunk's [Arachnid] is an example of how Grains may be transported over HTTP(S), using HTTP headers to carry identity, timestamp and other Grain attributes.
 
 ## Does NMOS work in the cloud?
 
@@ -108,12 +110,11 @@ Generally we have been using multicast and IGMP at the Incubator workshops to da
 
 **It doesn't have to.** Since v1.1, IS-04 has supported multiplexed Flows. In particular, it has been used with ST 2022-6 (SDI over RTP).
 
-Also a future "grouping" specification will allow applications to deal with multiple individual Flows together.
+Also BCP-002-01 specifies how to group together "natural" groups, such as video, audio and data coming from a camera, or multiple video Receivers on a multiviewer.
 
 ## Why does NMOS deal with only uncompressed Flows?
 
 Again, **it doesn't have to.** See the question about RTP above.
-
 
 ## How does my company / project show its Unique Selling Points?
 
@@ -133,9 +134,11 @@ Of course the NMOS specifications themselves are made publicly available (Apache
 
 ## What is "NMOS compliant/certified"?
 
-**These are not defined at this time**. We work through interoperability checklists at workshops and in preparation for public demonstrations but this is is for internal use only, and does not let vendors claim compliance.
+You may see "buy NMOS here" logos at shows, and there's a (partial) list of NMOS-capable products on this wiki.
+However, at this time there is no formal compliance/certification programme.
+This may change in the near future, as part of the industry's wider testing and compliance work.
 
-In addition, AMWA does not currently provide a certification process for NMOS implementations. Of course this may change in the future.
+Automated test suites available to allow vendors to test their systems, and we use these at workshops.
 
 ## Can I be sure that I won't be subject to patent fees/litigation if I implement NMOS?
 
@@ -147,7 +150,7 @@ And the NMOS APIs are built on widely adopted patterns used on the Internet/Web,
 
 ## When will IS-04 / NMOS be standardised? When is it “done”?
 
-**Great question!**  At the time of writing, IS-04 v1.0, v1.1 and v1.2 have been elevated to AMWA Specifications.
+At the time of writing, IS-04 v1.0, v1.1 and v1.2 have been elevated to AMWA Specifications.
 
 However, there will be further versions of IS-04 and other NMOS specs. Later versions may support further functionality and refactoring of NMOS – as the professional networked media industry matures we can expect requirements to keep changing, so although individual versions will be "done", NMOS will not stand still.
 
@@ -165,6 +168,9 @@ However, IS-05 doesn't _require_ the use of SDP. It abstracts it through the Sen
 
 And relying on _just_ SDP itself isn't enough. It describes the streams but doesn't provide a means of making connections, so we would be reliant on proprietary mechanisms.
 
+## Why doesn't IS-xx do yyy?
+
+Maybe it's because that's not something the specification should be doing. For instance, connections could use a break-before-make or make-before-break, but that is implementation/infrastructure-dependent; IS-05 is there to tell the implementation to make the connection, and possibly when to do so.
 
 ## What is the relationship between connection management and network control?
 
@@ -225,3 +231,5 @@ This is discussed further in the [Technical Overview].
 [SDP]: https://tools.ietf.org/html/rfc4566 "SDP: Session Description Protocol"
 
 [Technical Overview]: https://github.com/AMWA-TV/nmos/blob/master/NMOS%20Technical%20Overview.md "NMOS Technical Overview"
+
+[TR-1001-1]: http://www.jt-nm.org/documents/JT-NM_TR-1001-1:2018_v1.0.pdf "JT-NM TR-1001: System Environment and Device Behaviors For SMPTE ST 2110 Media Nodes in Engineered Networks"
