@@ -14,6 +14,10 @@ A list of open source IS-04 registry implementations which may be of use when de
 * Observe and interpret all of the TXT records returned with the DNS Service Discovery responses. These indicate the preferred API instance to use (via 'pri'), the API versions supported (via 'api_ver') and the protocol supported (via 'api_proto').
 * If a Registration API request fails, follow the procedures described [here](https://github.com/AMWA-TV/nmos-discovery-registration/blob/v1.2.x/docs/4.1.%20Behaviour%20-%20Registration.md#error-conditions) and in the notes below, including use of exponential backoff when error responses are returned.
 * Permit re-configuration of your Node's heartbeat interval, whilst observing the required defaults.
+* Expose configuration options where multiple modes of operation exist. These may include, but are not limited to:
+   * [Registration version](https://github.com/AMWA-TV/nmos-discovery-registration/blob/v1.2.x/docs/6.0.%20Upgrade%20Path.md#requirements-for-nodes-node-apis): Providing the option between 'auto' if supported, or a list of supported versions.
+   * [Discovery mode](https://github.com/AMWA-TV/nmos-discovery-registration/blob/v1.2.x/docs/3.0.%20Discovery.md#unicast-vs-multicast-dns-sd): Providing the option between 'auto', 'unicast' or 'multicast' DNS.
+   * [Protocol](https://github.com/AMWA-TV/nmos/wiki/BCP-003): Providing the option between 'http' or 'https' if both are supported.
 
 ### Registration Procedure
 
