@@ -4,4 +4,6 @@
 
 * [System Design Guide](System-Design-Guide)
 * [Procurement Guide](Procurement-Guide)
-* [DNS Configuration Guide](Configuration-Guide)
+* [Configuration Guides](Configuration-Guide)
+  * [DNS Servers](DNS-Servers)
+  * [Transport Layer Security](Transport-Layer-Security)

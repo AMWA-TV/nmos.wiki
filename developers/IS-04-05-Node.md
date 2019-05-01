@@ -55,7 +55,7 @@ Some Node implementations may be developed to simultaneously support a range of 
 
 ## Testing Unicast Discovery
 
-See the [Configuration Guide](Configuration-Guide) for how to configure a DNS server to advertise a Registration or Query API.
+See the [DNS Configuration Guide](DNS-Servers) for how to configure a DNS server to advertise a Registration or Query API.
 
 ## IS-04/05 Interoperability
 
