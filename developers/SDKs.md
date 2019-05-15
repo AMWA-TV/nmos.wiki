@@ -5,4 +5,4 @@ Note that inclusion on this page is not an endorsement or a guarantee of conform
 | Library | Language | Specification(s) |
 | ------- | -------- | ---------------- |
 | [sony/nmos-cpp](https://github.com/sony/nmos-cpp) | C++ | IS-04, IS-05 |
-| [bbc/nmos-apis](https://github.com/bbc/nmos-apis) | Python | IS-04, IS-05 |
+| [bbc/nmos-apis](https://github.com/bbc/nmos-apis) | Python | IS-04, IS-05, BCP-003 |
