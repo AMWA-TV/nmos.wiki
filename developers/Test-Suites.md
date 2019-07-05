@@ -2,7 +2,7 @@ The following test suites are recommended for confirming implementations' adhere
 
 | Test Suite | Specifications |
 | ---------- | -------------- |
-| [AMWA-TV/nmos-testing](https://github.com/AMWA-TV/nmos-testing) | IS-04 v1.x, IS-05 v1.x, IS-06 v1.x, IS-07 v1.x, IS-08 v1.x |
+| [AMWA-TV/nmos-testing](https://github.com/AMWA-TV/nmos-testing) | IS-04, IS-05, IS-06, IS-07, IS-08, IS-09,  IS-10, BCP-003 |
 
 In addition, the following tools may be useful for testing related standards and specifications:
 
