@@ -10,6 +10,7 @@ b._dns-sd._udp	IN	PTR	@
 lb._dns-sd._udp	IN	PTR	@
 
 ; These lines indicate to clients which service types this server may advertise
+_services._dns-sd._udp	PTR	_nmos-register._tcp
 _services._dns-sd._udp	PTR	_nmos-registration._tcp
 _services._dns-sd._udp	PTR	_nmos-query._tcp
 
@@ -20,18 +21,23 @@ query1.dns.nmos.tv.	IN	A	192.168.200.6
 
 ; There should be one PTR record for each instance of the service you wish to advertise.
 ; Here we have one Registration API (_nmos-registration._tcp) and one Query API (_nmos-query._tcp)
+; From v1.3, the Registration API switches to use a new name (_nmos-register._tcp)
+_nmos-register._tcp	PTR	reg-api-1._nmos-register._tcp
 _nmos-registration._tcp	PTR	reg-api-1._nmos-registration._tcp
 _nmos-query._tcp	PTR	qry-api-1._nmos-query._tcp
 
 ; Next we have a SRV and a TXT record corresponding to each PTR above, first the Registration API
 ; The SRV links the PTR name to a resolvable DNS name (see the A records above) and identify the port which the API runs on
 ; The TXT records indicate additional metadata relevant to the IS-04 spec
+reg-api-1._nmos-register._tcp	SRV	0 0 80 registration1.dns.nmos.tv.
+reg-api-1._nmos-register._tcp	TXT	"api_ver=v1.0,v1.1,v1.2,v1.3" "api_proto=http" "pri=0"
+
 reg-api-1._nmos-registration._tcp	SRV	0 0 80 registration1.dns.nmos.tv.
-reg-api-1._nmos-registration._tcp	TXT	"api_ver=v1.0,v1.1,v1.2" "api_proto=http" "pri=0"
+reg-api-1._nmos-registration._tcp	TXT	"api_ver=v1.0,v1.1,v1.2,v1.3" "api_proto=http" "pri=0"
 
 ; Finally, the SRV and TXT for the Query API
 qry-api-1._nmos-query._tcp	SRV	0 0 80 query1.dns.nmos.tv.
-qry-api-1._nmos-query._tcp	TXT	"api_ver=v1.0,v1.1,v1.2" "api_proto=http" "pri=0"
+qry-api-1._nmos-query._tcp	TXT	"api_ver=v1.0,v1.1,v1.2,v1.3" "api_proto=http" "pri=0"
 ```
 
 ### Dnsmasq
@@ -46,6 +52,8 @@ ptr-record=lb._dns-sd._udp.dns.nmos.tv,dns.nmos.tv ; legacy browse domain
 
 ; There should be one PTR record for each instance of the service you wish to advertise.
 ; Here we have one Registration API (_nmos-registration._tcp) and one Query API (_nmos-query._tcp)
+; From v1.3, the Registration API switches to use a new name (_nmos-register._tcp)
+ptr-record=_nmos-register._tcp.dns.nmos.tv,reg-api-1._nmos-register._tcp.dns.nmos.tv
 ptr-record=_nmos-registration._tcp.dns.nmos.tv,reg-api-1._nmos-registration._tcp.dns.nmos.tv
 ptr-record=_nmos-query._tcp.dns.nmos.tv,qry-api-1._nmos-query._tcp.dns.nmos.tv
 
@@ -53,12 +61,15 @@ ptr-record=_nmos-query._tcp.dns.nmos.tv,qry-api-1._nmos-query._tcp.dns.nmos.tv
 ; The SRV links the PTR name to a resolvable DNS name (see hosts file below) and identify the port which the API runs on
 ; (priority and weight are optional and omitted here)
 ; The TXT records indicate additional metadata relevant to the IS-04 spec
+srv-host=reg-api-1._nmos-register._tcp.dns.nmos.tv,registration1.dns.nmos.tv,80
+txt-record=reg-api-1._nmos-register._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2,v1.3","api_proto=http","pri=0"
+
 srv-host=reg-api-1._nmos-registration._tcp.dns.nmos.tv,registration1.dns.nmos.tv,80
-txt-record=reg-api-1._nmos-registration._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2","api_proto=http","pri=0"
+txt-record=reg-api-1._nmos-registration._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2,v1.3","api_proto=http","pri=0"
 
 ; Finally, the SRV and TXT for the Query API
 srv-host=qry-api-1._nmos-query._tcp.dns.nmos.tv,query1.dns.nmos.tv,80
-txt-record=qry-api-1._nmos-query._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2","api_proto=http","pri=0"
+txt-record=qry-api-1._nmos-query._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2,v1.3","api_proto=http","pri=0"
 ```
 
 The A records may be configured in the dnsmasq additional hosts file (specified by the ``-H,--addn-hosts=<file>`` option).
@@ -81,7 +92,7 @@ Note: This guide does not explicitly include instructions for adding the '_servi
 
 Using Windows DNS Manager, in addition to the Host (A) records, the appropriate PTR, SRV and TXT records can be created as follows.
 
-For example, at the dns.nmos.tv zone, add the following records for the Registration API.
+For example, at the dns.nmos.tv zone, add the following records for the Registration API. Note that you will need to do this twice if using v1.3 or above, with one set of records for '_nmos-registration._tcp' and one set of records for '_nmos-register._tcp'.
 
 1. Pointer (PTR)
    * Host IP address: _nmos-registration._tcp *(yes, really; the user interface is confusing here, because DNS-SD isn't the most common use-case for a PTR record)*
@@ -98,7 +109,7 @@ For example, at the dns.nmos.tv zone, add the following records for the Registra
    * Fully qualified domain name (FQDN): reg-api-1._nmos-registration._tcp.dns.nmos.tv
    * Text:
      ```
-     api_ver=v1.0,v1.1,v1.2
+     api_ver=v1.0,v1.1,v1.2,v1.3
      api_proto=http
      pri=0
      ```
@@ -120,7 +131,7 @@ Then repeat for the Query API.
    * Fully qualified domain name (FQDN): qry-api-1._nmos-query._tcp.dns.nmos.tv
    * Text:
      ```
-     api_ver=v1.0,v1.1,v1.2
+     api_ver=v1.0,v1.1,v1.2,v1.3
      api_proto=http
      pri=0
      ```
@@ -139,6 +150,7 @@ The following is an example 'data' file for TinyDNS. Explanation of each line is
 
 # These PTR records indicate to clients which service types this server may advertise.
 # Here we have one Registration API (_nmos-registration._tcp) and one Query API (_nmos-query._tcp)
+^_services._dns-sd._udp.dns.nmos.tv:_nmos-register._tcp.dns.nmos.tv.
 ^_services._dns-sd._udp.dns.nmos.tv:_nmos-registration._tcp.dns.nmos.tv.
 ^_services._dns-sd._udp.dns.nmos.tv:_nmos-query._tcp.dns.nmos.tv.
 
@@ -148,6 +160,7 @@ The following is an example 'data' file for TinyDNS. Explanation of each line is
 
 # There should be one PTR record for each instance of the service you wish to advertise.
 # Here we have one Registration API (_nmos-registration._tcp) and one Query API (_nmos-query._tcp)
+^_nmos-register._tcp.dns.nmos.tv:reg-api-1._nmos-register._tcp.dns.nmos.tv.
 ^_nmos-registration._tcp.dns.nmos.tv:reg-api-1._nmos-registration._tcp.dns.nmos.tv.
 ^_nmos-query._tcp.dns.nmos.tv:qry-api-1._nmos-query._tcp.dns.nmos.tv.
 
@@ -156,12 +169,13 @@ The following is an example 'data' file for TinyDNS. Explanation of each line is
 # (priority and weight are optional and omitted here)
 # The TXT records (type 16) indicate additional metadata relevant to the IS-04 spec. We can't use the bulit-in tinydns TXT record type because it does the wrong thing with the multiple TXT entries required by DNS-SD. These TXT records were hand-crafted. The octal escaped values, which represent the length of each text entry, will have to be modified if the api_ver or pri changes.
 :reg-api-1._nmos-registration._tcp.dns.nmos.tv:33:\000\000\000\000\014\212\015registration1\003dns\004nmos\002tv\000
-:reg-api-1._nmos-registration._tcp.dns.nmos.tv:16:\026api_ver=v1.0,v1.1,v1.2\016api_proto=http\005pri=0
+:reg-api-1._nmos-registration._tcp.dns.nmos.tv:16:\026api_ver=v1.0,v1.1,v1.2,v1.3\016api_proto=http\005pri=0
 
-# Expected new value for the TXT records for the forthcoming v1.3 of IS-04. Also arbitrarily change the "pri" for the purposes of demonstration.
+# New values for the SRV and TXT records for v1.3 of IS-04. Also arbitrarily change the "pri" for the purposes of demonstration.
+:reg-api-1._nmos-register._tcp.dns.nmos.tv:33:\000\000\000\000\014\212\015registration1\003dns\004nmos\002tv\000
 :reg-api-1._nmos-register._tcp.dns.nmos.tv:16:\033api_ver=v1.0,v1.1,v1.2,v1.3\016api_proto=http\006pri=10
 
 # Finally, the SRV and TXT for the Query API
 :qry-api-1._nmos-query._tcp.dns.nmos.tv:33:\000\000\000\000\014\212\006query1\003dns\004nmos\002tv\000
-:qry-api-1._nmos-query._tcp.dns.nmos.tv:16:\026api_ver=v1.0,v1.1,v1.2\016api_proto=http\005pri=0
+:qry-api-1._nmos-query._tcp.dns.nmos.tv:16:\026api_ver=v1.0,v1.1,v1.2,v1.3\016api_proto=http\005pri=0
 ```
