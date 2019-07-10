@@ -30,14 +30,14 @@ _nmos-query._tcp	PTR	qry-api-1._nmos-query._tcp
 ; The SRV links the PTR name to a resolvable DNS name (see the A records above) and identify the port which the API runs on
 ; The TXT records indicate additional metadata relevant to the IS-04 spec
 reg-api-1._nmos-register._tcp	SRV	0 0 80 registration1.dns.nmos.tv.
-reg-api-1._nmos-register._tcp	TXT	"api_ver=v1.0,v1.1,v1.2,v1.3" "api_proto=http" "pri=0"
+reg-api-1._nmos-register._tcp	TXT	"api_ver=v1.0,v1.1,v1.2,v1.3" "api_proto=http" "pri=0" "api_auth=false"
 
 reg-api-1._nmos-registration._tcp	SRV	0 0 80 registration1.dns.nmos.tv.
-reg-api-1._nmos-registration._tcp	TXT	"api_ver=v1.0,v1.1,v1.2,v1.3" "api_proto=http" "pri=0"
+reg-api-1._nmos-registration._tcp	TXT	"api_ver=v1.0,v1.1,v1.2,v1.3" "api_proto=http" "pri=0" "api_auth=false"
 
 ; Finally, the SRV and TXT for the Query API
 qry-api-1._nmos-query._tcp	SRV	0 0 80 query1.dns.nmos.tv.
-qry-api-1._nmos-query._tcp	TXT	"api_ver=v1.0,v1.1,v1.2,v1.3" "api_proto=http" "pri=0"
+qry-api-1._nmos-query._tcp	TXT	"api_ver=v1.0,v1.1,v1.2,v1.3" "api_proto=http" "pri=0" "api_auth=false"
 ```
 
 ### Dnsmasq
@@ -62,14 +62,14 @@ ptr-record=_nmos-query._tcp.dns.nmos.tv,qry-api-1._nmos-query._tcp.dns.nmos.tv
 ; (priority and weight are optional and omitted here)
 ; The TXT records indicate additional metadata relevant to the IS-04 spec
 srv-host=reg-api-1._nmos-register._tcp.dns.nmos.tv,registration1.dns.nmos.tv,80
-txt-record=reg-api-1._nmos-register._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2,v1.3","api_proto=http","pri=0"
+txt-record=reg-api-1._nmos-register._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2,v1.3","api_proto=http","pri=0","api_auth=false"
 
 srv-host=reg-api-1._nmos-registration._tcp.dns.nmos.tv,registration1.dns.nmos.tv,80
-txt-record=reg-api-1._nmos-registration._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2,v1.3","api_proto=http","pri=0"
+txt-record=reg-api-1._nmos-registration._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2,v1.3","api_proto=http","pri=0","api_auth=false"
 
 ; Finally, the SRV and TXT for the Query API
 srv-host=qry-api-1._nmos-query._tcp.dns.nmos.tv,query1.dns.nmos.tv,80
-txt-record=qry-api-1._nmos-query._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2,v1.3","api_proto=http","pri=0"
+txt-record=qry-api-1._nmos-query._tcp.dns.nmos.tv,"api_ver=v1.0,v1.1,v1.2,v1.3","api_proto=http","pri=0","api_auth=false"
 ```
 
 The A records may be configured in the dnsmasq additional hosts file (specified by the ``-H,--addn-hosts=<file>`` option).
@@ -112,6 +112,7 @@ For example, at the dns.nmos.tv zone, add the following records for the Registra
      api_ver=v1.0,v1.1,v1.2,v1.3
      api_proto=http
      pri=0
+     api_auth=false
      ```
 
 Then repeat for the Query API.
@@ -134,6 +135,7 @@ Then repeat for the Query API.
      api_ver=v1.0,v1.1,v1.2,v1.3
      api_proto=http
      pri=0
+     api_auth=false
      ```
 
 ### TinyDNS
