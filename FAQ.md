@@ -162,7 +162,7 @@ As for formal due-process standardisation of particular versions of NMOS specifi
 
 ## Why does IS-05 use SDP? And why not _just_ use SDP?
 
-Despite its ugliness, as of 2017 [SDP] is still regularly used with RTP media streams, and is included in SMPTE's ST 2110-10 for describing streams. So 2110-compliant senders and receivers will be using it anyway, and it makes sense for IS-05 to use it. This can be either within the JSON messages or via a link.
+Despite its ugliness, as of 2017 [SDP] is still regularly used with RTP media streams, and is included in SMPTE's ST 2110-10 for describing streams. So 2110-compliant senders and receivers will be using it anyway, and it makes sense for IS-05 to use it.
 
 However, IS-05 doesn't _require_ the use of SDP. It abstracts it through the Sender's ``/transportfile`` resource, and alternative formats can be used. For a non-RTP transport this will certainly be the case (e.g. DASH manifest).  
 
