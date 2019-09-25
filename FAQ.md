@@ -150,7 +150,7 @@ And the NMOS APIs are built on widely adopted patterns used on the Internet/Web,
 
 ## When will IS-04 / NMOS be standardised? When is it “done”?
 
-At the time of writing, IS-04 v1.0, v1.1 and v1.2 have been elevated to AMWA Specifications.
+IS-04 v1.0, v1.1, v1.2 and v1.3 have been elevated to AMWA Specifications.
 
 However, there will be further versions of IS-04 and other NMOS specs. Later versions may support further functionality and refactoring of NMOS – as the professional networked media industry matures we can expect requirements to keep changing, so although individual versions will be "done", NMOS will not stand still.
 
