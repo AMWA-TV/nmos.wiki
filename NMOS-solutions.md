@@ -12,6 +12,7 @@ To have an implementation added, please submit a GitHub issue including the info
 | [BBC R&D NMOS Joint RI](https://github.com/bbc/nmos-joint-ri) |  Python | Apache 2.0  | IS-04 and IS-05 registry and APIs (used as reference in AMWA workshops). |
 | [BBC R&D NMOS Web Router](https://github.com/bbc/nmos-web-router) | Javascript | Apache 2.0 | IS-04 and IS-05 web-based client application |
 | [BBC R&D Authorisation Server](https://github.com/bbc/nmos-auth-server) | Python | Apache 2.0 | OAuth2 Authorisation Server based on AMWA NMOS BCP-003-02 / IS-10 |
+| [Mellanox NMOS Docker](https://dockr.ly/2K046pJ) | N/A | Apache 2.0 | Docker container IS-04/05/07/09, BCP-003-02 |
 | [Riedel NMOS Explorer](https://myriedel.riedel.net/en/downloads/) | N/A | Freeware | IS-04 and IS-05 client application for Windows and Linux |
 | [Sony nmos-cpp](https://github.com/sony/nmos-cpp) | C++  | Apache 2.0 | IS-04 and IS-05 API implementations, registry and node applications |
 | [Sony nmos-js](https://github.com/sony/nmos-js) | Javascript | Apache 2.0 | IS-04 and IS-05 web-based client application |
@@ -36,7 +37,7 @@ Many of these products have participated in the JT-NM Tested programme, with res
 | Axon | [Cerebrum](https://www.axon.tv/productgroup/cerebrum/ip-control-monitoring/) | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast Control and Monitoring Solution |
 | BFE | [SILKNET](https://bfe.tv/en/solutions-products/control-monitoring-systems/ksc-silknet/) | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast SDN Controller |
 | EVS | [SCORE MASTER](https://evs.com/en/product/score-master) | IS-04 v1.2 <br/> IS-05 v1.0 | SDN Controller for IP Routing |
-| Mellanox | [SN2000 Series](http://www.mellanox.com/page/products_dyn?product_family=251&mtag=sn2000) <br/> [SN3000 Series](http://www.mellanox.com/page/products_dyn?product_family=280&mtag=sn3000_label) | IS-04 v1.2 <br/> IS-05 v1.0 <br/> IS-06 v1.0 | Spectrum and Spectrum-2 Ethernet Switches <br/> Including on-switch IS-04 registry |
+| Mellanox | [SN2000 Series](http://www.mellanox.com/page/products_dyn?product_family=251&mtag=sn2000) <br/> [SN3000 Series](http://www.mellanox.com/page/products_dyn?product_family=280&mtag=sn3000_label) | IS-04 v1.3 <br/> IS-05 v1.1 <br/> IS-07 v1.0 | Spectrum and Spectrum-2 Ethernet Switches <br/> Including on-switch IS-04 registry |
 | Nevion | [VideoIPath](https://nevion.com/videoipath/) | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast Controller & IS-04 Registry |
 
 ## Media Nodes
