@@ -1,6 +1,3 @@
-_This page started life on [GitHub Pages](https://amwa-tv.github.io/nmos/branches/master/FAQs.html), and may replace that._
-
-
 [//]: # (ToC goes after this comment. Create it with "gh-md-toc")
 
 * [Who is AMWA?](#who-is-amwa)
