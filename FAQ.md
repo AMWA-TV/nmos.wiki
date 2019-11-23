@@ -51,10 +51,9 @@ For more detail on AMWA's specification process see [BCP-001].
 
 Go to https://amwa-tv.github.io/nmos and follow the links to the required specifications.
 
-
 ## Where can I find an implementation?
 
-[This page](NMOS-Solutions) lists many products supporting IS-04 and IS-05 and several open source software implementations. See also the JT-NM TR-1001 Tested Catalogue.
+[This page][NMOS-Solutions] lists many products supporting IS-04 and IS-05 and several open source software implementations. See also the [JT-NM Tested] TR-1001 Catalogue.
 
 ## What is a Source, Flow, Grain, Node, Device, Sender, Receiver...?
 
@@ -62,9 +61,7 @@ NMOS uses these common terms (capitalised) in specific ways that may not always 
 
 ## How does IS-04 scale?
 
-IS-04 covers the APIs used for discovery and registration, and how to find the API Endpoints, but does not define an implementation of a registry. This allows implementers and integrators to choose an approach to scalability that is appropriate to topology of the infrastructure and how it is used. Some details on the sorts of considerations which should go into scaling to very large systems is included in the [End User Guides] on this wiki.
-
-An activity is underway in the Networked Media Incubator to test the performance of IS-04 and IS-05 at scale.
+IS-04 covers the APIs used for discovery and registration, and how to find the API Endpoints, but does not define an implementation of a registry. This allows implementers and integrators to choose an approach to scalability that is appropriate to topology of the infrastructure and how it is used. Some details on the sorts of considerations which should go into scaling to very large systems is included in the [End User Guides] on the wiki, and [this presentation][Scalability] outlines results from a Networked Media Incubator study testing the performance of IS-04 and IS-05 at scale.
 
 ## How can NMOS be used securely?
 
@@ -197,19 +194,19 @@ This is discussed further in the [Technical Overview].
 
 [BCP-001]: https://www.amwa.tv/specifications "BCP-001: AMWA Specification Process"
 
-[End User Guides]: End-Users "End User Guides"
+[End User Guides]: https://github.com/AMWA-TV/nmos/wiki/End-Users "End User Guides"
 
-[Glossary]: Glossary "Glossary"
+[Glossary]: https://amwa-tv.github.io/nmos/branches/master/Glossary.html "Glossary"
 
 [NMOS-Solutions]: https://amwa-tv.github.io/nmos/branches/master/NMOS-Solutions.html "NMOS Solutions"
 
-[Incubator rules]: http://www.amwa.tv/projects/nmi/AMWA_NMOS_Rules_v2.11.pdf "AMWA Networked Media Incubator rules"
+[Incubator rules]: https://www.amwa.tv/bylaws-policy-documents-and-license "AMWA Networked Media Incubator rules"
 
-[IPR Policy]: http://www.amwa.tv/about/policies/AMWA_IPR_Policy_V3.0.pdf "AMWA IPR Policy"
+[IPR Policy]: https://www.amwa.tv/bylaws-policy-documents-and-license "AMWA IPR Policy"
 
 [JT-NM]: http://jt-nm.org "Joint Task Force on Networked Media (JT-NM)"
 
-[Ledger]: https://github.com/Streampunk/ledger "Streampunk Ledger"
+[JT-NM Tested]: http://jt-nm.org/jt-nm_tested/ "JT-NM Tested"
 
 [MXF]: http://tech.ebu.ch/docs/techreview/trev_2010-Q3_MXF-2.pdf "MXF - a technical review"
 
@@ -217,8 +214,10 @@ This is discussed further in the [Technical Overview].
 
 [In-stream Signalling Specification]: https://github.com/AMWA-TV/nmos-in-stream-id-timing "AMWA WIP Specification: In-stream Signalling of Identity and Timing information for RTP streams"
 
+[Scalability]: http://www.ipshowcase.org/wp-content/uploads/2019/05/1030-Robert-Porter-Scalability-and-Performance-of-IS-04-and-IS-05-and-How-TR-1001-1-Helps.pdf "Scalability"
+
 [SDP]: https://tools.ietf.org/html/rfc4566 "SDP: Session Description Protocol"
 
-[Technical Overview]: https://github.com/AMWA-TV/nmos/blob/master/NMOS%20Technical%20Overview.md "NMOS Technical Overview"
+[Technical Overview]: https://amwa-tv.github.io/nmos/branches/master/NMOS_Technical_Overview.html "NMOS Technical Overview"
 
 [TR-1001-1]: http://www.jt-nm.org/documents/JT-NM_TR-1001-1:2018_v1.0.pdf "JT-NM TR-1001: System Environment and Device Behaviors For SMPTE ST 2110 Media Nodes in Engineered Networks"
