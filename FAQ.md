@@ -49,7 +49,7 @@ For more detail on AMWA's specification process see [BCP-001].
 
 ## Where can I find the NMOS specifications?
 
-Go to https://amwa-tv.github.io/nmos and follow the links to the required specifications.
+Go to the main [NMOS Documentation] page and follow the links to the required specifications.
 
 ## Where can I find an implementation?
 
@@ -67,7 +67,7 @@ IS-04 covers the APIs used for discovery and registration, and how to find the A
 
 NMOS APIs have supported use of HTTPS and WSS (secure WebSockets) since IS-04 v1.1. So far these haven't been used at Incubator workshops, but this is something we expect to happen in the reasonably near future.
 
-An project of the Networked Media Incubator is currently developing a proposals for API Security, including Confidentiality, Identification, Integrity, Authentication and Authorization.  These are in the AMWA BCP-003 family of documents.
+AMWA is developing the [BCP-003] set of Best Common Practices for API Security, including encryption and authorization recommendations.
 
 ## Does NMOS require multicast?
 
@@ -100,7 +100,7 @@ IS-07 uses WebSockets or MQTT to transport its Flows of events.
 
 **No.** Since v1.1, IS-04 has supported multiplexed Flows. In particular, it has been used with ST 2022-6 (SDI over RTP).
 
-Also BCP-002-01 specifies how to group together "natural" groups, such as video, audio and data coming from a camera, or multiple video Receivers on a multiviewer.
+Also [BCP-002-01][BCP-002] specifies how to group together "natural" groups, such as video, audio and data coming from a camera, or multiple video Receivers on a multiviewer.
 
 ## Does NMOS deal only with uncompressed Flows?
 
@@ -140,9 +140,12 @@ And the NMOS APIs are built on widely adopted patterns used on the Internet/Web,
 
 ## When will IS-04 / NMOS be standardised? When is it “done”?
 
-IS-04 v1.0, v1.1, v1.2 and v1.3 have been elevated to AMWA Specifications.
-
-However, there will be further versions of IS-04 and other NMOS specs. Later versions may support further functionality and refactoring of NMOS – as the professional networked media industry matures we can expect requirements to keep changing, so although individual versions will be "done", NMOS will not stand still.
+The [NMOS Documentation] page gives the current status of the Specifications. 
+You will see that many are already published. You will also see that some have multiple versions. 
+As the professional networked media industry matures we can expect requirements to keep changing, so although individual versions will be "done", NMOS will not -- and cannot -- stand still. 
+This is commonplace with software products, and reflects the changing nature of the industry. 
+However maintaining compatibility is important, and to date all changes introduced have been non-breaking.  
+We are also careful to ensure that [different versions of IS-04 implementations can work together][Upgrade Path].
 
 As for formal due-process standardisation of particular versions of NMOS specifications, this is a question for SMPTE and the desire or otherwise of the industry to see this happen.
 
@@ -190,9 +193,11 @@ This is discussed further in the [Technical Overview].
 
 [BBC IP Studio]: http://www.bbc.co.uk/rd/projects/ip-studio "BBC R&D IP Studio"
 
-[BBC's IS-04 implementation]: https://github.com/bbc/nmos-discovery-registration-ri "IS-04 reference implementation"
+[BCP-001]: https://www.amwa.tv/specifications "AMWA BCP-001 AMWA Specification Process"
 
-[BCP-001]: https://www.amwa.tv/specifications "BCP-001: AMWA Specification Process"
+[BCP-002]: https://amwa-tv.github.io/nmos-grouping "AMWA BCP-002 Recommendations for Grouping NMOS Resources"
+
+[BCP-003]: https://amwa-tv.github.io/nmos-api-security "AMWA BCP-003 Security recommendations for NMOS APIs"
 
 [End User Guides]: https://github.com/AMWA-TV/nmos/wiki/End-Users "End User Guides"
 
@@ -212,6 +217,8 @@ This is discussed further in the [Technical Overview].
 
 [Networked Media Incubator]: http://nmos.tv/about_NMI.html "Networked Media Incubator"
 
+[NMOS Documentation]: https://amwa-tv.github.io/nmos "NMOS Documentation"
+
 [In-stream Signalling Specification]: https://github.com/AMWA-TV/nmos-in-stream-id-timing "AMWA WIP Specification: In-stream Signalling of Identity and Timing information for RTP streams"
 
 [Scalability]: http://www.ipshowcase.org/wp-content/uploads/2019/05/1030-Robert-Porter-Scalability-and-Performance-of-IS-04-and-IS-05-and-How-TR-1001-1-Helps.pdf "Scalability"
@@ -221,3 +228,5 @@ This is discussed further in the [Technical Overview].
 [Technical Overview]: https://amwa-tv.github.io/nmos/branches/master/NMOS_Technical_Overview.html "NMOS Technical Overview"
 
 [TR-1001-1]: http://www.jt-nm.org/documents/JT-NM_TR-1001-1:2018_v1.0.pdf "JT-NM TR-1001: System Environment and Device Behaviors For SMPTE ST 2110 Media Nodes in Engineered Networks"
+
+[Upgrade Path]: https://amwa-tv.github.io/nmos-discovery-registration/tags/v1.3/docs/6.0._Upgrade_Path.html "Upgrade Path"
