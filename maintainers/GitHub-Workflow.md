@@ -62,6 +62,8 @@ The following diagram shows this workflow, as well as the AMWA specification pro
 
 ## Maintaining GitHub Pages
 
+_Note: we have recently introduced continuous integration builds of the GitHub Pages, so the below should happen automatically._
+
 We use <https://amwa-tv.github.io/> to provide HTML-rendered versions of documentation, RAML and JSON schemas
 for NMOS Specifications. 
 These should be rendered for all the v#.#-dev and v#.#.x branches and for all release tags. 
