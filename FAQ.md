@@ -11,8 +11,8 @@
 * [Does NMOS require multicast?](#does-nmos-require-multicast)
 * [Does NMOS require RTP?](#does-nmos-require-rtp)
 * [Does NMOS work in the cloud?](#does-nmos-work-in-the-cloud)
-* [Why does NMOS deal with only individual elemental Flows?](#why-does-nmos-deal-with-only-individual-elemental-flows)
-* [Why does NMOS deal with only uncompressed Flows?](#why-does-nmos-deal-with-only-uncompressed-flows)
+* [Does NMOS only deal with only individual elemental Flows?](#does-nmos-only-deal-with-individual-elemental-flows)
+* [Does NMOS only deal with  uncompressed Flows?](#does-nmos-only-deal-with-only-uncompressed-flows)
 * [How does my company / project show its Unique Selling Points?](#how-does-my-company--project-show-its-unique-selling-points)
 * [If the “O” in NMOS means “open”, why are Incubator workshops closed?](#if-the-o-in-nmos-means-open-why-are-incubator-workshops-closed)
 * [What is "NMOS compliant/certified"?](#what-is-nmos-compliantcertified)
@@ -22,7 +22,6 @@
 * [Why does IS\-05 use SDP? And why not <em>just</em> use SDP?](#why-does-is-05-use-sdp-and-why-not-just-use-sdp)
 * [Why doesn't IS\-xx do yyy?](#why-doesnt-is-xx-do-yyy)
 * [What is the relationship between connection management and network control?](#what-is-the-relationship-between-connection-management-and-network-control)
-* [What is the relationship between NMOS and AMWA Labs?](#what-is-the-relationship-between-nmos-and-amwa-labs)
 * [Can I use IS\-xx without having to use IS\-yy?](#can-i-use-is-xx-without-having-to-use-is-yy)
 * [How do NMOS specifications fit into the wider community activity on interoperability?](#how-do-nmos-specifications-fit-into-the-wider-community-activity-on-interoperability)
 
@@ -50,15 +49,12 @@ For more detail on AMWA's specification process see [BCP-001].
 
 ## Where can I find the NMOS specifications?
 
-If you are viewing this FAQ on GitHub you already know the answer, but in case you are reading a copy, then you will find them at https://github.com/AMWA-TV/ and their corresponding documentation at https://amwa-tv.github.io/.  The NMOS specifications are in repositories / folders starting "nmos", for example https://github.com/AMWA-TV/nmos-discovery-registration is the IS-04 repo and https://amwa-tv.github.io/nmos-discovery-registration its documentation.
+Go to https://amwa-tv.github.io/nmos and follow the links to the required specifications.
 
-Note that some specifications are in private repos in their early stages.  These are accessible to Incubator members (if you are a member who needs access, please contact the Incubator or activity lead).
 
 ## Where can I find an implementation?
 
-As well as proprietary implementations, several open-source implementations of IS-04 and IS-05 are available.  See the page on [NMOS Solutions](NMOS-solutions) for up-to-date information. At the time of writing this, they all use the Apache 2.0 license, which matches the NMOS specifications themselves.
-
-If you have an implementation you would like added, please create an issue against this repository indicating where it is available from.
+[This page](NMOS-Solutions) lists many products supporting IS-04 and IS-05 and several open source software implementations. See also the JT-NM TR-1001 Tested Catalogue.
 
 ## What is a Source, Flow, Grain, Node, Device, Sender, Receiver...?
 
@@ -74,7 +70,7 @@ An activity is underway in the Networked Media Incubator to test the performance
 
 NMOS APIs have supported use of HTTPS and WSS (secure WebSockets) since IS-04 v1.1. So far these haven't been used at Incubator workshops, but this is something we expect to happen in the reasonably near future.
 
-An project of the Networked Media Incubator is currently developing a proposals for API Security, including Confidentiality, Identification, Integrity, Authentication and Authorisation.  These are in the AMWA BCP-003 family of documents.
+An project of the Networked Media Incubator is currently developing a proposals for API Security, including Confidentiality, Identification, Integrity, Authentication and Authorization.  These are in the AMWA BCP-003 family of documents.
 
 ## Does NMOS require multicast?
 
@@ -103,15 +99,15 @@ IS-07 uses WebSockets or MQTT to transport its Flows of events.
 
 **Yes.** The [BBC IP Studio] team has been addressing how its live IP technology – which uses NMOS – can be deployed on a range of platforms, including in-house and public cloud.
 
-## Why does NMOS deal with only individual elemental Flows?
+## Does NMOS only deal with individual elemental Flows?
 
-**It doesn't have to.** Since v1.1, IS-04 has supported multiplexed Flows. In particular, it has been used with ST 2022-6 (SDI over RTP).
+**No.** Since v1.1, IS-04 has supported multiplexed Flows. In particular, it has been used with ST 2022-6 (SDI over RTP).
 
 Also BCP-002-01 specifies how to group together "natural" groups, such as video, audio and data coming from a camera, or multiple video Receivers on a multiviewer.
 
-## Why does NMOS deal with only uncompressed Flows?
+## Does NMOS deal only with uncompressed Flows?
 
-Again, **it doesn't have to.** See the question about RTP above.
+**No.** See the question about RTP above.
 
 ## How does my company / project show its Unique Selling Points?
 
@@ -175,10 +171,6 @@ The NMOS Network Control API (IS-06) is concerned with what happens within the n
 
 The NMOS Connection Management API (IS-05) is concerned with creation of higher-level _logical_ connections between the Senders and Receivers of Devices. Although it's quite possible that an IS-05 connection/disconnection request may cause a controller to invoke IS-06 to "make it happen", this doesn't have to be the case.  
 
-## What is the relationship between NMOS and AMWA Labs?
-
-[AMWA Labs] is about learning how a "cloud-first" approach to networked media might work – the group so far has looked at performance using HTTP-based transport, compression and encryption. The Labs group doesn't create specifications, but its output in part shows what can be possible, and in part informs what will be needed for a future "NMOS toolbox", which  will help in determining next work in the Incubator.
-
 ## Can I use IS-xx without having to use IS-yy?
 
 **Yes, but...** It's possible to use the NMOS specifications independently, but they benefit from being used in combination. For example, the Connection Management API (IS-05) allows connections between manually configured IP addresses (perhaps entered into a spreadsheet?), but this becomes unmanageable in large and changing environments, where the benefits of automated discovery using IS-04 become overwhelming.
@@ -203,13 +195,13 @@ This is discussed further in the [Technical Overview].
 
 [BBC's IS-04 implementation]: https://github.com/bbc/nmos-discovery-registration-ri "IS-04 reference implementation"
 
-[BCP-001]: http://amwa.tv/projects/BCP-001.shtml "BCP-001: AMWA Specification Process"
+[BCP-001]: https://www.amwa.tv/specifications "BCP-001: AMWA Specification Process"
 
 [End User Guides]: End-Users "End User Guides"
 
 [Glossary]: Glossary "Glossary"
 
-[NMOS Solutions]: NMOS-Solutions "NMOS Solutions"
+[NMOS-Solutions]: https://amwa-tv.github.io/nmos/branches/master/NMOS-Solutions.html "NMOS Solutions"
 
 [Incubator rules]: http://www.amwa.tv/projects/nmi/AMWA_NMOS_Rules_v2.11.pdf "AMWA Networked Media Incubator rules"
 
