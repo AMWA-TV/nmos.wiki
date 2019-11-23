@@ -90,7 +90,7 @@ Generally we have been using multicast and IGMP at the Incubator workshops to da
 
 IS-07 uses WebSockets or MQTT to transport its Flows of events.  
 
- Streampunk's [Arachnid] is an example of how Grains may be transported over HTTP(S), using HTTP headers to carry identity, timestamp and other Grain attributes.
+Streampunk's [Arachnid] is an example of how Grains may be transported over HTTP(S), using HTTP headers to carry identity, timestamp and other Grain attributes.
 
 ## Does NMOS work in the cloud?
 
@@ -143,11 +143,12 @@ And the NMOS APIs are built on widely adopted patterns used on the Internet/Web,
 The [NMOS Documentation] page gives the current status of the Specifications. 
 You will see that many are already published. You will also see that some have multiple versions. 
 As the professional networked media industry matures we can expect requirements to keep changing, so although individual versions will be "done", NMOS will not -- and cannot -- stand still. 
+
 This is commonplace with software products, and reflects the changing nature of the industry. 
 However maintaining compatibility is important, and to date all changes introduced have been non-breaking.  
 We are also careful to ensure that [different versions of IS-04 implementations can work together][Upgrade Path].
 
-As for formal due-process standardisation of particular versions of NMOS specifications, this is a question for SMPTE and the desire or otherwise of the industry to see this happen.
+The JT-NM's [TR-1001-1] recommendations for using SMPTE ST 2110 in engineered networks specify use of IS-04 version 1.2 _or higher_ and IS-05 version 1.0 _or higher_.
 
 ## Why does IS-04 have connection management if there is IS-05?
 
@@ -175,11 +176,13 @@ The NMOS Connection Management API (IS-05) is concerned with creation of higher-
 
 **Yes, but...** It's possible to use the NMOS specifications independently, but they benefit from being used in combination. For example, the Connection Management API (IS-05) allows connections between manually configured IP addresses (perhaps entered into a spreadsheet?), but this becomes unmanageable in large and changing environments, where the benefits of automated discovery using IS-04 become overwhelming.
 
+And [TR-1001-1] requires use of IS-05.
+
 ## How do NMOS specifications fit into the wider community activity on interoperability?
 
-The **Joint Task Force on Networked Media** is a an industry group that was set up a few years ago to coordinate work on interoperability.  AMWA and NMOS are an important part of how this is developing in practice. The IS-xx specifications appear on the JT-NM industry roadmap and have featured at demonstrations at IBC and NAB.
+The **Joint Task Force on Networked Media** is a an industry group that was set up a few years ago to coordinate work on interoperability.  The NMOS specifications are part of the JT-NM industry roadmap and IS-04 and IS-05 are mandated in the [TR-1001-1] recommendations. 
 
-This is discussed further in the [Technical Overview].
+The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS-05. 
 
 [//]: # (References/Links)
 
@@ -198,6 +201,8 @@ This is discussed further in the [Technical Overview].
 [BCP-002]: https://amwa-tv.github.io/nmos-grouping "AMWA BCP-002 Recommendations for Grouping NMOS Resources"
 
 [BCP-003]: https://amwa-tv.github.io/nmos-api-security "AMWA BCP-003 Security recommendations for NMOS APIs"
+
+[EBU-R-152]: https://tech.ebu.ch/publications/r152 "EBU R 152: Strategy for the Adoption of an NMOS Open Discovery & Connection Protocol"
 
 [End User Guides]: https://github.com/AMWA-TV/nmos/wiki/End-Users "End User Guides"
 
@@ -230,3 +235,5 @@ This is discussed further in the [Technical Overview].
 [TR-1001-1]: http://www.jt-nm.org/documents/JT-NM_TR-1001-1:2018_v1.0.pdf "JT-NM TR-1001: System Environment and Device Behaviors For SMPTE ST 2110 Media Nodes in Engineered Networks"
 
 [Upgrade Path]: https://amwa-tv.github.io/nmos-discovery-registration/tags/v1.3/docs/6.0._Upgrade_Path.html "Upgrade Path"
+
+[WBU-Pyramid]: https://worldbroadcastingunions.org/wbu-supports-ebus-technology-pyramid-for-media-nodes/ "WBU Endorses EBU Pyramid"
