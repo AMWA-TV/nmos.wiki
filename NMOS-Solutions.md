@@ -33,7 +33,6 @@ Many of these products have participated in the JT-NM Tested programme, with res
 
 | Company | Product | Supported Specifications | Comments |
 | ------- | -------------- | ------------------------ | -------- |
-| Atos | tbc | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast Control & Monitoring System |
 | Axon | [Cerebrum](https://www.axon.tv/productgroup/cerebrum/ip-control-monitoring/) | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast Control and Monitoring Solution |
 | BFE | [SILKNET](https://bfe.tv/en/solutions-products/control-monitoring-systems/ksc-silknet/) | IS-04 v1.2 <br/> IS-05 v1.0 | Broadcast SDN Controller |
 | EVS | [SCORE MASTER](https://evs.com/en/product/score-master) | IS-04 v1.2 <br/> IS-05 v1.0 | SDN Controller for IP Routing |
