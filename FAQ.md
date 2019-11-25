@@ -9,10 +9,11 @@
 * [How does IS\-04 scale?](#how-does-is-04-scale)
 * [How can NMOS be used securely?](#how-can-nmos-be-used-securely)
 * [Does NMOS require multicast?](#does-nmos-require-multicast)
-* [Does NMOS require RTP?](#does-nmos-require-rtp)
+* [Does NMOS only support RTP?](#does-nmos-only-support-rtp)
+* [Does NMOS only support ST 2110?](#down-nmos-only-support-st-2110)
 * [Does NMOS work in the cloud?](#does-nmos-work-in-the-cloud)
 * [Does NMOS only deal with only individual elemental Flows?](#does-nmos-only-deal-with-individual-elemental-flows)
-* [Does NMOS only deal with  uncompressed Flows?](#does-nmos-only-deal-with-only-uncompressed-flows)
+* [Does NMOS only deal with uncompressed Flows?](#does-nmos-only-deal-with-only-uncompressed-flows)
 * [How does my company / project show its Unique Selling Points?](#how-does-my-company--project-show-its-unique-selling-points)
 * [If the “O” in NMOS means “open”, why are Incubator workshops closed?](#if-the-o-in-nmos-means-open-why-are-incubator-workshops-closed)
 * [What is "NMOS compliant/certified"?](#what-is-nmos-compliantcertified)
@@ -61,7 +62,7 @@ NMOS uses these common terms (capitalised) in specific ways that may not always 
 
 ## How does IS-04 scale?
 
-IS-04 covers the APIs used for discovery and registration, and how to find the API Endpoints, but does not define an implementation of a registry. This allows implementers and integrators to choose an approach to scalability that is appropriate to topology of the infrastructure and how it is used. Some details on the sorts of considerations which should go into scaling to very large systems is included in the [End User Guides] on the wiki, and [this presentation][Scalability] outlines results from a Networked Media Incubator study testing the performance of IS-04 and IS-05 at scale.
+IS-04 covers the APIs used for discovery and registration, and how to find the API Endpoints, but does not define an implementation of a registry. This allows implementers and integrators to choose an approach to scalability that is appropriate to topology of the infrastructure and how it is used. Some details on the sorts of considerations which should go into scaling to very large systems is included in the End User Guides on the [wiki][NMOS Wiki], and [this presentation][Scalability] outlines results from a Networked Media Incubator study testing the performance of IS-04 and IS-05 at scale.
 
 ## How can NMOS be used securely?
 
@@ -84,13 +85,17 @@ The Flows that are discovered and connected through NMOS can be multicast (this 
 
 Generally we have been using multicast and IGMP at the Incubator workshops to date, both for DNS-SD and for media streams. That reflects the focus on 2110-type use cases. Where we need to address different cases, future workshops could take a different approach. See also the question about "the cloud" below.
 
-## Does NMOS require RTP?
+## Does NMOS only support RTP?
 
-**No.** The transport used for Flows is independent of how the Flows are discovered and how connections are made. Incubator workshops have mostly used RTP (see also the [In-stream Signalling Specification]), which corresponds to the industry's current attention on ST 2022-6 and ST 2110, but NMOS can be used with HTTP and other transport protocols. 
+**No.** The transport used for Flows is independent of how the Flows are discovered and how connections are made. Incubator workshops have mostly used RTP, which corresponds to the industry's current attention on ST 2022-6 and ST 2110, but NMOS can be used with HTTP and other transport protocols. 
 
 IS-07 uses WebSockets or MQTT to transport its Flows of events.  
 
 Streampunk's [Arachnid] is an example of how Grains may be transported over HTTP(S), using HTTP headers to carry identity, timestamp and other Grain attributes.
+
+## Does NMOS only support ST 2110?
+
+**No.** See above
 
 ## Does NMOS work in the cloud?
 
@@ -237,3 +242,5 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 [Upgrade Path]: https://amwa-tv.github.io/nmos-discovery-registration/tags/v1.3/docs/6.0._Upgrade_Path.html "Upgrade Path"
 
 [WBU-Pyramid]: https://worldbroadcastingunions.org/wbu-supports-ebus-technology-pyramid-for-media-nodes/ "WBU Endorses EBU Pyramid"
+
+[NMOS Wiki]: https://github.com/AMWA-TV/nmos/wiki "NMOS Wiki"
