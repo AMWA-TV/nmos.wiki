@@ -7,8 +7,8 @@
 * [Where can I find the NMOS specifications?](#where-can-i-find-the-nmos-specifications)
 * [Where can I find an implementation?](#where-can-i-find-an-implementation)
 * [How are implementations tested?](#how-are-implementations-tested)
+* [How can IS\-04 be used in a scalable and resilient way?](#how-can-is-04-be-used-in-a-scalable-and-resilient-way)
 * [What is a Source, Flow, Grain, Node, Device, Sender, Receiver\.\.\.?](#what-is-a-source-flow-grain-node-device-sender-receiver)
-* [How does IS\-04 scale?](#how-does-is-04-scale)
 * [How can NMOS be used securely?](#how-can-nmos-be-used-securely)
 * [Does NMOS require multicast?](#does-nmos-require-multicast)
 * [Does NMOS only support RTP?](#does-nmos-only-support-rtp)
@@ -29,9 +29,6 @@
 * [What is the relationship between connection management and network control?](#what-is-the-relationship-between-connection-management-and-network-control)
 * [Can I use IS\-xx without having to use IS\-yy?](#can-i-use-is-xx-without-having-to-use-is-yy)
 * [How do NMOS specifications fit into the wider community activity on interoperability?](#how-do-nmos-specifications-fit-into-the-wider-community-activity-on-interoperability)
-
-Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
-
 
 [//]: # (ToC goes before this comment)
 
@@ -85,13 +82,21 @@ The testing tool is useful in four ways:
 - It is used formally for JT-NM NMOS/TR-1001 testing.
 - It helps identify interoperability issues between vendors.
 
+## How can IS-04 be used in a scalable and resilient way?
+
+IS-04 defines the Registration and Query APIs, and how to find their endpoints. But it does not define how the API backend should be implemented, nor does it define how the registry data should be stored. This allows implementers and integrators to choose an approach to scaling each of these that is appropriate to topology of the infrastructure and the usage scenarios. There are a wide range of techniques available from how web APIs and databases can be implemented that can be used.
+
+The design of IS-04 includes a number of features to aid scalability and resilience:
+
+- A heartbeat mechanism allows a Node to know quickly when a registry instance has failed. The Node can dynamically switch between available registry instances upon failure, with zero downtime.
+- A priority mechanism allows specific APIs to be favoured.
+- The Query API provides filtering mechanisms, including pagination and basic/advanced query languages to help minimise query traffic.
+
+Some details on the sorts of considerations which should go into scaling to very large systems is included in the End User Guides on the [wiki][NMOS Wiki], and [this presentation][Scalability] outlines results from a Networked Media Incubator study testing the performance of IS-04 and IS-05 at scale.
+
 ## What is a Source, Flow, Grain, Node, Device, Sender, Receiver...?
 
 NMOS uses these common terms (capitalised) in specific ways that may not always correspond to your expectation.  They are defined in the specifications, explained in the [Technical Overview] and summarised in the [Glossary].
-
-## How does IS-04 scale?
-
-IS-04 covers the APIs used for discovery and registration, and how to find the API Endpoints, but does not define an implementation of a registry. This allows implementers and integrators to choose an approach to scalability that is appropriate to topology of the infrastructure and how it is used. Some details on the sorts of considerations which should go into scaling to very large systems is included in the End User Guides on the [wiki][NMOS Wiki], and [this presentation][Scalability] outlines results from a Networked Media Incubator study testing the performance of IS-04 and IS-05 at scale.
 
 ## How can NMOS be used securely?
 
