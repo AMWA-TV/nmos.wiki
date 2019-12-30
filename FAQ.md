@@ -8,6 +8,10 @@
 * [Where can I find an implementation?](#where-can-i-find-an-implementation)
 * [How are implementations tested?](#how-are-implementations-tested)
 * [How can IS\-04 be used in a scalable and resilient way?](#how-can-is-04-be-used-in-a-scalable-and-resilient-way)
+* [Why and how does NMOS use DNS\-SD? What does this mean for scalability?](#why-and-how-does-nmos-use-dns-sd-what-does-this-mean-for-scalability)
+* [What about mDNS?](#what-about-mdns)
+* [What is TR\-1001\-1?](#what-is-tr-1001-1)
+* [Does IS\-04 still support peer\-to\-peer discovery (i\.e\. without a registry)?](#does-is-04-still-support-peer-to-peer-discovery-ie-without-a-registry)
 * [What is a Source, Flow, Grain, Node, Device, Sender, Receiver\.\.\.?](#what-is-a-source-flow-grain-node-device-sender-receiver)
 * [How can NMOS be used securely?](#how-can-nmos-be-used-securely)
 * [Does NMOS require multicast?](#does-nmos-require-multicast)
@@ -30,6 +34,7 @@
 * [Can I use IS\-xx without having to use IS\-yy?](#can-i-use-is-xx-without-having-to-use-is-yy)
 * [How do NMOS specifications fit into the wider community activity on interoperability?](#how-do-nmos-specifications-fit-into-the-wider-community-activity-on-interoperability)
 
+
 [//]: # (ToC goes before this comment)
 
 ## What are the Networked Media Open Specifications / NMOS?
@@ -51,7 +56,13 @@ The NMOS specifications provide a set of building blocks for accessing and worki
 
 NMOS provides API and schema definitions for how these resources are represented and accessed in the control plane. As appropriate, these use a RESTful or publish-subscribe approach.
 
-The various NMOS specifications are written in a way that ensures that they are mutually compatible, and extensible.
+The various NMOS specifications are written in a way that ensures that they are mutually compatible, and extensible. This is aided through by use of components across the IS's, including:
+
+- Common API semantics and syntax
+- Common approach to versioning
+- Common approach to extension through [Parameter Registers]
+- Shared data and security models
+- Consistent use of GitHub repositories, documentation, testing and continuous integration
 
 ## What are IS-04, IS-05, IS-06, etc?
 
@@ -93,6 +104,31 @@ The design of IS-04 includes a number of features to aid scalability and resilie
 - The Query API provides filtering mechanisms, including pagination and basic/advanced query languages to help minimise query traffic.
 
 Some details on the sorts of considerations which should go into scaling to very large systems is included in the End User Guides on the [wiki][NMOS Wiki], and [this presentation][Scalability] outlines results from a Networked Media Incubator study testing the performance of IS-04 and IS-05 at scale.
+
+## Why and how does NMOS use DNS-SD? What does this mean for scalability?
+
+The first thing to point out is that DNS-SD plays a relatively minor role in NMOS. It helps minimise the amount configuration required by automating how to discover API endpoints:
+
+- Nodes use DNS-SD to find the IS-04 Registration API endpoints
+- Clients use DNS-SD to find IS-04 Query, IS-05 Connection and other API endpoints.
+
+Most NMOS traffic takes the form of HTTP/WebSocket API messages (also MQTT can be used for IS-07 event messages), and the choice of DNS-SD does not impact on scalability.
+
+## What about mDNS?
+
+DNS-SD can be either multicast or unicast. Multicast DNS-SD (aka mDNS) provides a suitable approach for small setups, including when using peer-to-peer mode discovery. Unicast DNS-SD is preferred for larger deployments where an IS-04 registry is used (and multicast Node announcements were deprecated for registered mode in IS-04 v1.3.) 
+
+Unicast DNS-SD is mandatory in [TR-1001-1] environments.
+
+## What is TR-1001-1?
+
+[TR-1001-1] is a technical recommendation from the [JT-NM], covering many aspects of how ST 2110, PTP and NMOS should be used for "engineered networks" such as those suitable for media facilities. It makes some constraints on the use of these standards and specifications and also requires certain network services to be available, including DNS, DHCP and LLDP, and defines certain startup and failover behaviour.
+
+TR-1001-1 could be considered as including a "profile" for the use of IS-04 and IS-05 for such facilities.
+
+## Does IS-04 still support peer-to-peer discovery (i.e. without a registry)?
+
+Yes. Although TR-1001-1 requires the use of registered mode, this is still useful for small ad-hoc cases.
 
 ## What is a Source, Flow, Grain, Node, Device, Sender, Receiver...?
 
@@ -276,6 +312,8 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 [NMOS Documentation]: https://amwa-tv.github.io/nmos "NMOS Documentation"
 
 [NMOS Testing]: https://amwa-tv.github.io/nmos-testing/ "NMOS API Testing Tool"
+
+[Parameter Registers]: https://amwa-tv.github.io/nmos-parameter-registers/ "NMOS Parameter Registers"
 
 [In-stream Signalling Specification]: https://github.com/AMWA-TV/nmos-in-stream-id-timing "AMWA WIP Specification: In-stream Signalling of Identity and Timing information for RTP streams"
 
