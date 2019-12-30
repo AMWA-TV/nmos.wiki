@@ -2,10 +2,15 @@
 
 * [What are the Networked Media Open Specifications / NMOS?](#what-are-the-networked-media-open-specifications--nmos)
 * [Why is NMOS needed?](#why-is-nmos-needed)
+* [Will NMOS do everything we need?](#will-nmos-do-everything-we-need)
+* [Aren't there other things that do what NMOS does?](#arent-there-other-things-that-do-what-nmos-does)
 * [What form do the NMOS specifications take?](#what-form-do-the-nmos-specifications-take)
 * [What are IS\-04, IS\-05, IS\-06, etc?](#what-are-is-04-is-05-is-06-etc)
+* [Why not just have a single NMOS Specification/API?](#why-not-just-have-a-single-nmos-specificationapi)
 * [Where can I find the NMOS specifications?](#where-can-i-find-the-nmos-specifications)
-* [Where can I find an implementation?](#where-can-i-find-an-implementation)
+* [Is NMOS a product?](#is-nmos-a-product)
+* [Where can I find products that support NMOS?](#where-can-i-find-products-that-support-nmos)
+* [Are there open source implementations?](#are-there-open-source-implementations)
 * [How are implementations tested?](#how-are-implementations-tested)
 * [How can IS\-04 be used in a scalable and resilient way?](#how-can-is-04-be-used-in-a-scalable-and-resilient-way)
 * [Why and how does NMOS use DNS\-SD? What does this mean for scalability?](#why-and-how-does-nmos-use-dns-sd-what-does-this-mean-for-scalability)
@@ -15,7 +20,7 @@
 * [Does NMOS only support ST 2110? Or only uncompressed?](#does-nmos-only-support-st-2110-or-only-uncompressed)
 * [What is TR\-1001\-1?](#what-is-tr-1001-1)
 * [Does IS\-04 still support peer\-to\-peer discovery (i\.e\. without a registry)?](#does-is-04-still-support-peer-to-peer-discovery-ie-without-a-registry)
-* [What is IS\-07 useful for?](#what-is-is-07-useful-for)
+* [Is there more to IS\-07 than just tallies?](#is-there-more-to-is-07-than-just-tallies)
 * [What is a Source, Flow, Grain, Node, Device, Sender, Receiver\.\.\.?](#what-is-a-source-flow-grain-node-device-sender-receiver)
 * [How can NMOS be used securely?](#how-can-nmos-be-used-securely)
 * [Does NMOS work in the cloud?](#does-nmos-work-in-the-cloud)
@@ -49,6 +54,20 @@ This leaves a risk that multiple proprietary approaches will proliferate, making
 
 NMOS provides open and interoperable solutions to avoid this.
 
+## Will NMOS do everything we need?
+
+No: it specifically addresses certain requirements in the stack (or "[pyramid][EBU-Tech-3371]" of technologies that the networked media industry need, and does so in an open and interoperable way.
+
+In some cases AMWA may publish new or updated specifications to provide extended or new functionality, such as confirmation that certain IS-06 actions have been taken. While in other cases AMWA may decide not to address new functionality. 
+
+AMWA takes decisions of what to work on based on demonstrable business need of its members.
+
+In any case, any real solution will depend on other best practice network services such as DNS and DHCP. (See also question below about [TR-1001-1].)
+
+## Aren't there other things that do what NMOS does?
+
+In some cases yes. There are vendor-specific networked media products that include discovery and connection capabilities.  But these are proprietary rather than open and interoperable.
+
 ## What form do the NMOS specifications take?
 
 The NMOS specifications provide a set of building blocks for accessing and working with networked media resources (Node, Device, Sender, Receiver, etc.) as modelled in the [JT-NM Reference Architecture].
@@ -72,6 +91,10 @@ AMWA has other types of specifications such as "AS" is used for Application Spec
 
 For more detail on AMWA's specification process see [BCP-001].
 
+## Why not just have a single NMOS Specification/API?
+
+NMOS has multiple APIs because it includes multiple small pieces of functionality that provide building blocks to solve specific problems. So connecting two audio devices could involve functionality from IS-04, IS-05 and IS-06. Bundling everything into one monolithic specification/API is considered an anti-pattern, and gives rise to maintainability, scalability, interoperability and roadmap issues.
+
 ## Where can I find the NMOS specifications?
 
 Go to the main [NMOS Documentation] page and follow the links to the required specifications.  
@@ -85,9 +108,19 @@ For each specification, you will find:
 - Lists of APIs, schemas and examples
 - Links to different development versions and releases
 
-## Where can I find an implementation?
+## Is NMOS a product? 
 
-[This page][NMOS-Solutions] lists many products supporting IS-04 and IS-05 and several open source software implementations. See also the [JT-NM Tested] TR-1001 Catalogue.
+No. Vendors choose to build NMOS into their products, and users choose products that support NMOS.
+
+## Where can I find products that support NMOS?
+
+[This page][NMOS-Solutions] lists many products supporting IS-04 and IS-05 and other NMOS specifications. 
+
+See also the [JT-NM Tested] TR-1001 Catalogue.
+
+## Are there open source implementations?
+
+Yes, from a variety of sources, mostly using the Apache 2.0 license. They are listed on the [above][NMOS-Solutions] page.
 
 ## How are implementations tested?
 
@@ -152,7 +185,7 @@ TR-1001-1 could be considered as including a "profile" for the use of IS-04 and 
 
 Yes. Although TR-1001-1 requires the use of registered mode, this is still useful for small ad-hoc cases.
 
-## What is IS-07 useful for?
+## Is there more to IS-07 than just tallies?
 
 Although its title refers to "Event and Tally", IS-07 can be used to carry any type of time-related data payload.  For instance at the IBC 2019 IP Showcase we demonstrated a control panel that generates IS-07 events with information about the state of its buttons and dials, with several receiving devices subscribing to these event flows. This potentially could form the basis of an open approach to control transport.
 
@@ -279,6 +312,8 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 [BCP-003]: https://amwa-tv.github.io/nmos-api-security "AMWA BCP-003 Security recommendations for NMOS APIs"
 
 [EBU-R-152]: https://tech.ebu.ch/publications/r152 "EBU R 152: Strategy for the Adoption of an NMOS Open Discovery & Connection Protocol"
+
+[EBU-Tech-3371]: https://tech.ebu.ch/publications/tech3371 "EBU Tech 3371: The Technology Pyramid for Media Nodes: Minimum User Requirements to build and manage an IP-Based Media Facility"
 
 [End User Guides]: https://github.com/AMWA-TV/nmos/wiki/End-Users "End User Guides"
 
