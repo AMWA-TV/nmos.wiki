@@ -12,6 +12,8 @@
 * [Where can I find products that support NMOS?](#where-can-i-find-products-that-support-nmos)
 * [Are there open source implementations?](#are-there-open-source-implementations)
 * [How are implementations tested?](#how-are-implementations-tested)
+* [How are implementations certified?](#how-are-implementations-certified)
+* [When will IS\-xx / NMOS be standardised? When is it “done”?](#when-will-is-xx--nmos-be-standardised-when-is-it-done)
 * [How can IS\-04 be used in a scalable and resilient way?](#how-can-is-04-be-used-in-a-scalable-and-resilient-way)
 * [Why and how does NMOS use DNS\-SD? What does this mean for scalability?](#why-and-how-does-nmos-use-dns-sd-what-does-this-mean-for-scalability)
 * [What about mDNS?](#what-about-mdns)
@@ -21,20 +23,20 @@
 * [What is TR\-1001\-1?](#what-is-tr-1001-1)
 * [Does IS\-04 still support peer\-to\-peer discovery (i\.e\. without a registry)?](#does-is-04-still-support-peer-to-peer-discovery-ie-without-a-registry)
 * [Is there more to IS\-07 than just tallies?](#is-there-more-to-is-07-than-just-tallies)
+* [What is a "Broadcast Controller" and how does it relate to NMOS?](#what-is-a-broadcast-controller-and-how-does-it-relate-to-nmos)
 * [What is a Source, Flow, Grain, Node, Device, Sender, Receiver\.\.\.?](#what-is-a-source-flow-grain-node-device-sender-receiver)
 * [How can NMOS be used securely?](#how-can-nmos-be-used-securely)
-* [Does NMOS work in the cloud?](#does-nmos-work-in-the-cloud)
+* [Can NMOS servers be virtualised? Can they be "in the cloud"?](#can-nmos-servers-be-virtualised-can-they-be-in-the-cloud)
 * [Does NMOS only deal with individual elemental Flows?](#does-nmos-only-deal-with-individual-elemental-flows)
+* [How do I make my product compatible with NMOS?](#how-do-i-make-my-product-compatible-with-nmos)
 * [How does my company / project show its Unique Selling Points?](#how-does-my-company--project-show-its-unique-selling-points)
 * [Who is AMWA?](#who-is-amwa)
 * [What is the Networked Media Incubator?](#what-is-the-networked-media-incubator)
 * [If the “O” in NMOS means “open”, why are Incubator workshops closed?](#if-the-o-in-nmos-means-open-why-are-incubator-workshops-closed)
-* [What is "NMOS compliant/certified"?](#what-is-nmos-compliantcertified)
 * [Can I be sure that I won't be subject to patent fees/litigation if I implement NMOS?](#can-i-be-sure-that-i-wont-be-subject-to-patent-feeslitigation-if-i-implement-nmos)
-* [When will IS\-04 / NMOS be standardised? When is it “done”?](#when-will-is-04--nmos-be-standardised-when-is-it-done)
 * [Why does IS\-04 have connection management if there is IS\-05?](#why-does-is-04-have-connection-management-if-there-is-is-05)
 * [Why does IS\-05 use SDP? And why not <em>just</em> use SDP?](#why-does-is-05-use-sdp-and-why-not-just-use-sdp)
-* [Why doesn't IS\-xx do yyy?](#why-doesnt-is-xx-do-yyy)
+* [Why doesn't IS\-xx do yyy? How can I get yyy done?](#why-doesnt-is-xx-do-yyy-how-can-i-get-yyy-done)
 * [What is the relationship between connection management and network control?](#what-is-the-relationship-between-connection-management-and-network-control)
 * [Can I use IS\-xx without having to use IS\-yy?](#can-i-use-is-xx-without-having-to-use-is-yy)
 * [How do NMOS specifications fit into the wider community activity on interoperability?](#how-do-nmos-specifications-fit-into-the-wider-community-activity-on-interoperability)
@@ -56,7 +58,7 @@ NMOS provides open and interoperable solutions to avoid this.
 
 ## Will NMOS do everything we need?
 
-No: it specifically addresses certain requirements in the stack (or "[pyramid][EBU-Tech-3371]" of technologies that the networked media industry need, and does so in an open and interoperable way.
+**No**: it specifically addresses certain requirements in the stack (or "[pyramid][EBU-Tech-3371]" of technologies that the networked media industry need, and does so in an open and interoperable way.
 
 In some cases AMWA may publish new or updated specifications to provide extended or new functionality, such as confirmation that certain IS-06 actions have been taken. While in other cases AMWA may decide not to address new functionality. 
 
@@ -110,7 +112,7 @@ For each specification, you will find:
 
 ## Is NMOS a product? 
 
-No. Vendors choose to build NMOS into their products, and users choose products that support NMOS.
+**No**. Vendors choose to build NMOS into their products, and users choose products that support NMOS.
 
 ## Where can I find products that support NMOS?
 
@@ -120,7 +122,7 @@ See also the [JT-NM Tested] TR-1001 Catalogue.
 
 ## Are there open source implementations?
 
-Yes, from a variety of sources, mostly using the Apache 2.0 license. They are listed on the [above][NMOS-Solutions] page.
+**Yes**, from a variety of sources, mostly using the Apache 2.0 license. They are listed on the [above][NMOS-Solutions] page.
 
 ## How are implementations tested?
 
@@ -131,8 +133,27 @@ The testing tool is useful in four ways:
 
 - It lets manufacturers test their implementations as they are developing them.
 - It helps save time during AMWA Incubator workshops.
-- It is used formally for JT-NM NMOS/TR-1001 testing.
+- It is used formally for JT-NM NMOS/TR-1001 testing (see below).
 - It helps identify interoperability issues between vendors.
+
+## How are implementations certified?
+
+AMWA does not currently certify products. However the [JT-NM Tested] programme covers IS-04 and IS-05 support for media devices within its TR-1001 testing, and maintains a catalogue of tested products. This will soon be extended to include testing of IS-08, and of registries and clients.
+
+The [NMOS Testing] tool is used for this programme.
+
+## When will IS-xx / NMOS be standardised? When is it “done”?
+
+The [NMOS Documentation] page gives the current status of the Specifications. 
+You will see that many are already published. You will also see that some have multiple versions. 
+As the professional networked media industry matures we can expect requirements to keep changing, so although individual versions will be "done", NMOS will not – and cannot – stand still. 
+
+This is commonplace with software products, and reflects the changing nature of the industry. 
+However maintaining compatibility is important, and to date all changes introduced have been non-breaking. 
+
+NMOS's API versioning semantics allow [different versions of implementations to work together][Upgrade Path], so that new systems can be used alongside older ones without things breaking; users will only need to upgrade to take advantage of new features.
+
+[TR-1001-1] specifies use of IS-04 version 1.2 _or higher_ and IS-05 version 1.0 _or higher_.
 
 ## How can IS-04 be used in a scalable and resilient way?
 
@@ -143,6 +164,8 @@ The design of IS-04 includes a number of features to aid scalability and resilie
 - A heartbeat mechanism allows a Node to know quickly when a registry instance has failed. The Node can dynamically switch between available registry instances upon failure, with zero downtime.
 - A priority mechanism allows specific APIs to be favoured.
 - The Query API provides filtering mechanisms, including pagination and basic/advanced query languages to help minimise query traffic.
+
+Also, IS-05 supports bulk connections, which reduces the network overhead when many changes are made togegther.
 
 Some details on the sorts of considerations which should go into scaling to very large systems is included in the End User Guides on the [wiki][NMOS Wiki], and [this presentation][Scalability] outlines results from a Networked Media Incubator study testing the performance of IS-04 and IS-05 at scale.
 
@@ -189,25 +212,57 @@ Yes. Although TR-1001-1 requires the use of registered mode, this is still usefu
 
 Although its title refers to "Event and Tally", IS-07 can be used to carry any type of time-related data payload.  For instance at the IBC 2019 IP Showcase we demonstrated a control panel that generates IS-07 events with information about the state of its buttons and dials, with several receiving devices subscribing to these event flows. This potentially could form the basis of an open approach to control transport.
 
+## What is a "Broadcast Controller" and how does it relate to NMOS?
+
+"Broadcast Controller" is typically used for a system that tells items of broadcast equipment what to do. In a traditional studio facility this might include sending control commands to an SDI router or to a bank of studio monitors. A number of propriatry control protocols are used in the industry (recently network protocols but older equipment may use serial ports etc.), and many broadcast controllers can "speak many languages", and integrate with multiple vendors' APIs. Several AMWA members make such systems.
+
+A broadcast controller can support NMOS by including clients for NMOS APIs. So:
+
+- An IS-04 client could find Senders and Receivers
+- An IS-05 client could make/break connections that the controller manages
+- An IS-06 client could make sure the network layer is ready for the connections
+- An IS-07 client could accept incoming event information that the controller needs to know about 
+- An IS-08 client could make any audio channel mappings required 
+
 ## What is a Source, Flow, Grain, Node, Device, Sender, Receiver...?
 
 NMOS uses these common terms (capitalised) in specific ways that may not always correspond to your expectation.  They are defined in the specifications, explained in the [Technical Overview] and summarised in the [Glossary].
 
 ## How can NMOS be used securely?
 
-NMOS APIs have supported use of HTTPS and WSS (secure WebSockets) since IS-04 v1.1. So far these haven't been used at Incubator workshops, but this is something we expect to happen in the reasonably near future.
+NMOS APIs have supported use of HTTPS and WSS (secure WebSockets) since IS-04 v1.1. 
 
-AMWA is developing the [BCP-003] set of Best Common Practices for API Security, including encryption and authorization recommendations.
+The [BCP-003] set of Best Common Practices cover how to secure NMOS APIs:
 
-## Does NMOS work in the cloud?
+- BCP-003-01 specifies the use of TLS 1.2 or later to encrypt communications. 
+  - This is now the default for accessing the IS-04 registry at AMWA workshops.
+- BCP-003-02 (in progress) specifies the use of OAuth 2.0 and JSON Web Tokens to authorise API calls.
 
-**Yes.** The [BBC IP Studio] team has been addressing how its live IP technology – which uses NMOS – can be deployed on a range of platforms, including in-house and public cloud.
+Of course, securing just the APIs isn't sufficient, and the JT-NM Tested activities now include vulnerability scanning.
+
+## Can NMOS servers be virtualised? Can they be "in the cloud"?
+
+Although current interest in NMOS is mostly in how to discover and connect physical devices,
+ we frequently run the IS-04 Registration and Query API servers on VMs, or in Docker containers. We sometime also use public cloud hosted servers for remote testing.
 
 ## Does NMOS only deal with individual elemental Flows?
 
 **No.** Since v1.1, IS-04 has supported multiplexed Flows. In particular, it has been used with ST 2022-6 (SDI over RTP).
 
 Also [BCP-002-01][BCP-002] specifies how to group together "natural" groups, such as video, audio and data coming from a camera, or multiple video Receivers on a multiviewer.
+
+## How do I make my product compatible with NMOS?
+
+Some suggestions:
+
+- Be familiar with the specifications, how they work, what they can and can't do.
+- Read the developer resources on the Wiki.
+- Try one or more [open source implementations][NMOS-Solutions].
+- Use the [Testing Tool], make sure it passes.
+- Join the [JT-NM Tested] activities.
+- Consider joining AMWA and participating in the Incubator and workshops, where you will benefit from a helpful community.
+- Contribute issues or pull requests to GitHub.
+- Ask to have you product included on the Wiki.
 
 ## How does my company / project show its Unique Selling Points?
 
@@ -235,10 +290,6 @@ In addition, there are costs associated with running AMWA and the Incubator that
 
 Of course the NMOS specifications themselves are made publicly available (Apache 2 licence) as early as is practical, and at latest on elevation to AMWA Specification.
 
-## What is "NMOS compliant/certified"?
-
-This is now being handled as part of the [JT-NM Tested] badging programme, with IS-04 and IS-05 included in the TR-1001 testing, using the [NMOS Testing] tool. 
-
 ## Can I be sure that I won't be subject to patent fees/litigation if I implement NMOS?
 
 AMWA's [IPR Policy] attempts to minimise such a risk by requiring participants to disclose any knowledge of possibly relevant patents and requiring all AMWA Specifications to have an IPR review.
@@ -246,18 +297,6 @@ AMWA's [IPR Policy] attempts to minimise such a risk by requiring participants t
 In addition, NMOS/Incubator is "RAND-Z" so it requires any contributions to be made available on a reasonable and non-discriminatory basis at zero cost.
 
 And the NMOS APIs are built on widely adopted patterns used on the Internet/Web, using open-source components wherever available.
-
-## When will IS-04 / NMOS be standardised? When is it “done”?
-
-The [NMOS Documentation] page gives the current status of the Specifications. 
-You will see that many are already published. You will also see that some have multiple versions. 
-As the professional networked media industry matures we can expect requirements to keep changing, so although individual versions will be "done", NMOS will not -- and cannot -- stand still. 
-
-This is commonplace with software products, and reflects the changing nature of the industry. 
-However maintaining compatibility is important, and to date all changes introduced have been non-breaking.  
-We are also careful to ensure that [different versions of IS-04 implementations can work together][Upgrade Path].
-
-The JT-NM's [TR-1001-1] recommendations for using SMPTE ST 2110 in engineered networks specify use of IS-04 version 1.2 _or higher_ and IS-05 version 1.0 _or higher_.
 
 ## Why does IS-04 have connection management if there is IS-05?
 
@@ -271,9 +310,13 @@ However, IS-05 doesn't _require_ the use of SDP. It abstracts it through the Sen
 
 And relying on _just_ SDP itself isn't enough. It describes the streams but doesn't provide a means of making connections, so we would be reliant on proprietary mechanisms.
 
-## Why doesn't IS-xx do yyy?
+## Why doesn't IS-xx do yyy? How can I get yyy done?
 
 Maybe it's because that's not something the specification should be doing. For instance, connections could use a break-before-make or make-before-break, but that is implementation/infrastructure-dependent; IS-05 is there to tell the implementation to make the connection, and possibly when to do so.
+
+Or maybe it's a feature that is still on in development,or AMWA members have not (yet) provided a business reason for it to happen. See earlier question.
+
+To make a difference, consider joining AMWA.
 
 ## What is the relationship between connection management and network control?
 
