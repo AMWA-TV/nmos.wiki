@@ -1,20 +1,24 @@
 [//]: # (ToC goes after this comment. Create it with "gh-md-toc")
 
-* [Who is AMWA?](#who-is-amwa)
-* [What is the Networked Media Incubator?](#what-is-the-networked-media-incubator)
+* [What are the Networked Media Open Specifications / NMOS?](#what-are-the-networked-media-open-specifications--nmos)
+* [Why is NMOS needed?](#why-is-nmos-needed)
+* [What form do the NMOS specifications take?](#what-form-do-the-nmos-specifications-take)
 * [What are IS\-04, IS\-05, IS\-06, etc?](#what-are-is-04-is-05-is-06-etc)
 * [Where can I find the NMOS specifications?](#where-can-i-find-the-nmos-specifications)
 * [Where can I find an implementation?](#where-can-i-find-an-implementation)
+* [How are implementations tested?](#how-are-implementations-tested)
 * [What is a Source, Flow, Grain, Node, Device, Sender, Receiver\.\.\.?](#what-is-a-source-flow-grain-node-device-sender-receiver)
 * [How does IS\-04 scale?](#how-does-is-04-scale)
 * [How can NMOS be used securely?](#how-can-nmos-be-used-securely)
 * [Does NMOS require multicast?](#does-nmos-require-multicast)
 * [Does NMOS only support RTP?](#does-nmos-only-support-rtp)
-* [Does NMOS only support ST 2110?](#down-nmos-only-support-st-2110)
+* [Does NMOS only support ST 2110?](#does-nmos-only-support-st-2110)
 * [Does NMOS work in the cloud?](#does-nmos-work-in-the-cloud)
-* [Does NMOS only deal with only individual elemental Flows?](#does-nmos-only-deal-with-individual-elemental-flows)
-* [Does NMOS only deal with uncompressed Flows?](#does-nmos-only-deal-with-only-uncompressed-flows)
+* [Does NMOS only deal with individual elemental Flows?](#does-nmos-only-deal-with-individual-elemental-flows)
+* [Does NMOS deal only with uncompressed Flows?](#does-nmos-deal-only-with-uncompressed-flows)
 * [How does my company / project show its Unique Selling Points?](#how-does-my-company--project-show-its-unique-selling-points)
+* [Who is AMWA?](#who-is-amwa)
+* [What is the Networked Media Incubator?](#what-is-the-networked-media-incubator)
 * [If the “O” in NMOS means “open”, why are Incubator workshops closed?](#if-the-o-in-nmos-means-open-why-are-incubator-workshops-closed)
 * [What is "NMOS compliant/certified"?](#what-is-nmos-compliantcertified)
 * [Can I be sure that I won't be subject to patent fees/litigation if I implement NMOS?](#can-i-be-sure-that-i-wont-be-subject-to-patent-feeslitigation-if-i-implement-nmos)
@@ -26,25 +30,38 @@
 * [Can I use IS\-xx without having to use IS\-yy?](#can-i-use-is-xx-without-having-to-use-is-yy)
 * [How do NMOS specifications fit into the wider community activity on interoperability?](#how-do-nmos-specifications-fit-into-the-wider-community-activity-on-interoperability)
 
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
+
+
 [//]: # (ToC goes before this comment)
 
-## Who is AMWA?
+## What are the Networked Media Open Specifications / NMOS?
 
-[AMWA] is the Advanced Media Workflow Association. Originally it was known for developing application specifications for using [MXF] (for example the [AS-11] family is used for delivery of finished media assets to a broadcaster or publisher).
+The Networked Media Open Specifications (NMOS for short) support professional AV media industry’s transition to a “fully-networked” architecture, by providing an interoperable approach to discoving, connecting and managing resources.
 
-In recent years AMWA has widened its attention to cover the application and control layers for networked media.  Much of this is happening in the Networked Media Incubator project, and this complements other industry activity looking at wire formats and codecs.  
+NMOS specs are required by other industry recommendations, in particular [TR-1001-1], which addresses requirements for the behaviour of media devices and the network enviroment in which devices run.
 
-## What is the Networked Media Incubator?
+## Why is NMOS needed?
 
-AMWA set up the Networked Media Incubator (also called just "Incubator" here) in September 2015 "to establish open specifications for end-to-end identity, media transport, timing, discovery and registration, connection management and control."
+SMPTE [ST 2110] specifies how to transport and synchronise video, audio and ancillary data as RTP streams. But it doesn't cover how to discover or connect the devices that send and receive these streams.
+This leaves a risk that multiple proprietary approaches will proliferate, making interoperability more difficult and limiting what can be done with IP-based facilities.
+
+NMOS provides open and interoperable solutions to avoid this.
+
+## What form do the NMOS specifications take?
+
+The NMOS specifications provide a set of building blocks for accessing and working with networked media resources (Node, Device, Sender, Receiver, etc.) as modelled in the [JT-NM Reference Architecture].
+
+NMOS provides API and schema definitions for how these resources are represented and accessed in the control plane. As appropriate, these use a RESTful or publish-subscribe approach.
+
+The various NMOS specifications are written in a way that ensures that they are mutually compatible, and extensible.
 
 ## What are IS-04, IS-05, IS-06, etc?
 
-These are identifiers assigned by AMWA for Interface Specifications they create, including the NMOS specs so far.  
+These are identifiers assigned by AMWA for Interface Specifications they create, including the NMOS specs so far, starting with IS-04 for Discovery and Registration. 
+See the [NMOS Documentation] page for the full list.
 
-Specs get an IS number once they reach Specification status.  At the time of writing IS-04 is assigned to discovery and registration, IS-05 for connection management and IS-06 for network control.
-
-It is possible that future NMOS specs may not start with "IS".  For example "AS" is used for Application Specifications and "MS" for Data Model Specifications.  Also "BCP" is used for Best Current Practice.
+AMWA has other types of specifications such as "AS" is used for Application Specifications and "MS" for Data Model Specifications, and "BCP" is used for Best Current Practice.
 
 For more detail on AMWA's specification process see [BCP-001].
 
@@ -55,6 +72,18 @@ Go to the main [NMOS Documentation] page and follow the links to the required sp
 ## Where can I find an implementation?
 
 [This page][NMOS-Solutions] lists many products supporting IS-04 and IS-05 and several open source software implementations. See also the [JT-NM Tested] TR-1001 Catalogue.
+
+## How are implementations tested?
+
+AMWA's open source [NMOS Testing] tool provides simple web service for testing NMOS API implementations. 
+It downloads and parses the specification to automatically create and run basic tests to check API syntax etc. We add manual tests to check specific functionality for each specification.
+
+The testing tool is useful in four ways:
+
+- It lets manufacturers test their implementations as they are developing them.
+- It helps save time during AMWA Incubator workshops.
+- It is used formally for JT-NM NMOS/TR-1001 testing.
+- It helps identify interoperability issues between vendors.
 
 ## What is a Source, Flow, Grain, Node, Device, Sender, Receiver...?
 
@@ -118,6 +147,16 @@ SDI has allowed users to choose between vendors based on the functionality, feat
 It's similar with NMOS – but better because users will be able to use software and virtualised devices, not just hardware ones. NMOS addresses "foundational" building blocks such as identity, discovery and connection management that enable interoperability between networked devices.  
 
 But NMOS doesn't (and won't) attempt to "standardise" the functions, features, or performance of the networked devices. It will however provide a framework that manufactures can link to their specific information. For example hierarchical URIs allow allow manufacturer-specific elements to be included in JSON API messages.
+
+## Who is AMWA?
+
+[AMWA] is the Advanced Media Workflow Association. Originally it was known for developing application specifications for using [MXF] (for example the [AS-11] family is used for delivery of finished media assets to a broadcaster or publisher).
+
+In recent years AMWA has widened its attention to cover the application and control layers for networked media.  Much of this is happening in the Networked Media Incubator project, and this complements other industry activity looking at wire formats and codecs.  
+
+## What is the Networked Media Incubator?
+
+AMWA set up the Networked Media Incubator (also called just "Incubator" here) in September 2015 "to establish open specifications for end-to-end identity, media transport, timing, discovery and registration, connection management and control."
 
 ## If the “O” in NMOS means “open”, why are Incubator workshops closed?
 
@@ -221,6 +260,8 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 
 [JT-NM]: http://jt-nm.org "Joint Task Force on Networked Media (JT-NM)"
 
+[JT-NM Reference Architecture]: http://jt-nm.org/RA-1.0/ "JT-NM Reference Architecture 1.0"
+
 [JT-NM Tested]: http://jt-nm.org/jt-nm_tested/ "JT-NM Tested"
 
 [MXF]: http://tech.ebu.ch/docs/techreview/trev_2010-Q3_MXF-2.pdf "MXF - a technical review"
@@ -229,12 +270,16 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 
 [NMOS Documentation]: https://amwa-tv.github.io/nmos "NMOS Documentation"
 
+[NMOS Testing]: https://amwa-tv.github.io/nmos-testing/ "NMOS API Testing Tool"
+
 [In-stream Signalling Specification]: https://github.com/AMWA-TV/nmos-in-stream-id-timing "AMWA WIP Specification: In-stream Signalling of Identity and Timing information for RTP streams"
 
 [Scalability]: http://www.ipshowcase.org/wp-content/uploads/2019/05/1030-Robert-Porter-Scalability-and-Performance-of-IS-04-and-IS-05-and-How-TR-1001-1-Helps.pdf "Scalability"
 
 [SDP]: https://tools.ietf.org/html/rfc4566 "SDP: Session Description Protocol"
 
+[ST 2110]: https://www.smpte.org/smpte-st-2110-faq "ST 2110 FAQ"
+ 
 [Technical Overview]: https://amwa-tv.github.io/nmos/branches/master/NMOS_Technical_Overview.html "NMOS Technical Overview"
 
 [TR-1001-1]: http://www.jt-nm.org/documents/JT-NM_TR-1001-1:2018_v1.0.pdf "JT-NM TR-1001: System Environment and Device Behaviors For SMPTE ST 2110 Media Nodes in Engineered Networks"
