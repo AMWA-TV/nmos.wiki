@@ -10,16 +10,16 @@
 * [How can IS\-04 be used in a scalable and resilient way?](#how-can-is-04-be-used-in-a-scalable-and-resilient-way)
 * [Why and how does NMOS use DNS\-SD? What does this mean for scalability?](#why-and-how-does-nmos-use-dns-sd-what-does-this-mean-for-scalability)
 * [What about mDNS?](#what-about-mdns)
-* [What is TR\-1001\-1?](#what-is-tr-1001-1)
-* [Does IS\-04 still support peer\-to\-peer discovery (i\.e\. without a registry)?](#does-is-04-still-support-peer-to-peer-discovery-ie-without-a-registry)
-* [What is a Source, Flow, Grain, Node, Device, Sender, Receiver\.\.\.?](#what-is-a-source-flow-grain-node-device-sender-receiver)
-* [How can NMOS be used securely?](#how-can-nmos-be-used-securely)
 * [Does NMOS require multicast?](#does-nmos-require-multicast)
 * [Does NMOS only support RTP?](#does-nmos-only-support-rtp)
-* [Does NMOS only support ST 2110?](#does-nmos-only-support-st-2110)
+* [Does NMOS only support ST 2110? Or only uncompressed?](#does-nmos-only-support-st-2110-or-only-uncompressed)
+* [What is TR\-1001\-1?](#what-is-tr-1001-1)
+* [Does IS\-04 still support peer\-to\-peer discovery (i\.e\. without a registry)?](#does-is-04-still-support-peer-to-peer-discovery-ie-without-a-registry)
+* [What is IS\-07 useful for?](#what-is-is-07-useful-for)
+* [What is a Source, Flow, Grain, Node, Device, Sender, Receiver\.\.\.?](#what-is-a-source-flow-grain-node-device-sender-receiver)
+* [How can NMOS be used securely?](#how-can-nmos-be-used-securely)
 * [Does NMOS work in the cloud?](#does-nmos-work-in-the-cloud)
 * [Does NMOS only deal with individual elemental Flows?](#does-nmos-only-deal-with-individual-elemental-flows)
-* [Does NMOS deal only with uncompressed Flows?](#does-nmos-deal-only-with-uncompressed-flows)
 * [How does my company / project show its Unique Selling Points?](#how-does-my-company--project-show-its-unique-selling-points)
 * [Who is AMWA?](#who-is-amwa)
 * [What is the Networked Media Incubator?](#what-is-the-networked-media-incubator)
@@ -33,7 +33,6 @@
 * [What is the relationship between connection management and network control?](#what-is-the-relationship-between-connection-management-and-network-control)
 * [Can I use IS\-xx without having to use IS\-yy?](#can-i-use-is-xx-without-having-to-use-is-yy)
 * [How do NMOS specifications fit into the wider community activity on interoperability?](#how-do-nmos-specifications-fit-into-the-wider-community-activity-on-interoperability)
-
 
 [//]: # (ToC goes before this comment)
 
@@ -75,7 +74,16 @@ For more detail on AMWA's specification process see [BCP-001].
 
 ## Where can I find the NMOS specifications?
 
-Go to the main [NMOS Documentation] page and follow the links to the required specifications.
+Go to the main [NMOS Documentation] page and follow the links to the required specifications.  
+
+> Tip: you can also go directly to e.g. <https://amwa-tv.github.io/is-04> 
+
+For each specification, you will find:
+
+- A description of what it does, why it's needed, how it works
+- An index of documentation
+- Lists of APIs, schemas and examples
+- Links to different development versions and releases
 
 ## Where can I find an implementation?
 
@@ -120,6 +128,20 @@ DNS-SD can be either multicast or unicast. Multicast DNS-SD (aka mDNS) provides 
 
 Unicast DNS-SD is mandatory in [TR-1001-1] environments.
 
+## Does NMOS require multicast?
+
+**No.** See above. Furthermore, although IS-04/05 are often used with ST 2110 multicast streams they are not limited to these.
+
+## Does NMOS only support RTP?
+
+**No.** The transport used for Flows is independent of how the Flows are discovered and how connections are made. 
+
+We already use IS-05 to connect IS-07 WebSocket/MQTT event flows, and Streampunk's [Arachnid] is an example of how Grains may be transported over HTTP(S), using HTTP headers to carry identity, timestamp and other Grain attributes.
+
+## Does NMOS only support ST 2110? Or only uncompressed?
+
+**No.** See above.
+
 ## What is TR-1001-1?
 
 [TR-1001-1] is a technical recommendation from the [JT-NM], covering many aspects of how ST 2110, PTP and NMOS should be used for "engineered networks" such as those suitable for media facilities. It makes some constraints on the use of these standards and specifications and also requires certain network services to be available, including DNS, DHCP and LLDP, and defines certain startup and failover behaviour.
@@ -129,6 +151,10 @@ TR-1001-1 could be considered as including a "profile" for the use of IS-04 and 
 ## Does IS-04 still support peer-to-peer discovery (i.e. without a registry)?
 
 Yes. Although TR-1001-1 requires the use of registered mode, this is still useful for small ad-hoc cases.
+
+## What is IS-07 useful for?
+
+Although its title refers to "Event and Tally", IS-07 can be used to carry any type of time-related data payload.  For instance at the IBC 2019 IP Showcase we demonstrated a control panel that generates IS-07 events with information about the state of its buttons and dials, with several receiving devices subscribing to these event flows. This potentially could form the basis of an open approach to control transport.
 
 ## What is a Source, Flow, Grain, Node, Device, Sender, Receiver...?
 
@@ -140,33 +166,6 @@ NMOS APIs have supported use of HTTPS and WSS (secure WebSockets) since IS-04 v1
 
 AMWA is developing the [BCP-003] set of Best Common Practices for API Security, including encryption and authorization recommendations.
 
-## Does NMOS require multicast?
-
-**No.** This is an FPM (Frequently Propagated Misunderstanding).
-
-IS-04 specifies how NMOS API Endpoints can be found using DNS-SD. This can use either unicast or multicast DNS.
-The JT-NM's [TR-1001-1] recommendations for using SMPTE ST 2110 in engineered networks specifies use of unicast DNS-SD.
-
-Furthermore IS-04's use of DNS-SD is quite minimal – used to "bootstrap" operations.  The main part of IS-04 is based on HTTP and WebSockets, and is _independent of how the Endpoints are discovered_.
-
-(BTW, IS-04 peer-to-peer mode also will work with unicast DNS, although this would be an unusual case. A more likely case is that two devices are connected peer-to-peer via a low-cost switch that treat multicast packets as broadcast – this will still work.)
-
-The Flows that are discovered and connected through NMOS can be multicast (this has usually been the case for Incubator workshops) but can be unicast, and the connection management API supports both multicast and unicast models. See also the question below about RTP.
-
-Generally we have been using multicast and IGMP at the Incubator workshops to date, both for DNS-SD and for media streams. That reflects the focus on 2110-type use cases. Where we need to address different cases, future workshops could take a different approach. See also the question about "the cloud" below.
-
-## Does NMOS only support RTP?
-
-**No.** The transport used for Flows is independent of how the Flows are discovered and how connections are made. Incubator workshops have mostly used RTP, which corresponds to the industry's current attention on ST 2022-6 and ST 2110, but NMOS can be used with HTTP and other transport protocols. 
-
-IS-07 uses WebSockets or MQTT to transport its Flows of events.  
-
-Streampunk's [Arachnid] is an example of how Grains may be transported over HTTP(S), using HTTP headers to carry identity, timestamp and other Grain attributes.
-
-## Does NMOS only support ST 2110?
-
-**No.** See above
-
 ## Does NMOS work in the cloud?
 
 **Yes.** The [BBC IP Studio] team has been addressing how its live IP technology – which uses NMOS – can be deployed on a range of platforms, including in-house and public cloud.
@@ -176,10 +175,6 @@ Streampunk's [Arachnid] is an example of how Grains may be transported over HTTP
 **No.** Since v1.1, IS-04 has supported multiplexed Flows. In particular, it has been used with ST 2022-6 (SDI over RTP).
 
 Also [BCP-002-01][BCP-002] specifies how to group together "natural" groups, such as video, audio and data coming from a camera, or multiple video Receivers on a multiviewer.
-
-## Does NMOS deal only with uncompressed Flows?
-
-**No.** See the question about RTP above.
 
 ## How does my company / project show its Unique Selling Points?
 
@@ -209,11 +204,7 @@ Of course the NMOS specifications themselves are made publicly available (Apache
 
 ## What is "NMOS compliant/certified"?
 
-You may see "buy NMOS here" logos at shows, and there's a (partial) list of NMOS-capable products on this wiki.
-However, at this time there is no formal compliance/certification programme.
-This may change in the near future, as part of the industry's wider testing and compliance work.
-
-Automated test suites available to allow vendors to test their systems, and we use these at workshops.
+This is now being handled as part of the [JT-NM Tested] badging programme, with IS-04 and IS-05 included in the TR-1001 testing, using the [NMOS Testing] tool. 
 
 ## Can I be sure that I won't be subject to patent fees/litigation if I implement NMOS?
 
