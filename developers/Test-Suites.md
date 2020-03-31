@@ -8,7 +8,7 @@ In addition, the following tools may be useful for testing related standards and
 
 | Test Suite | Description |
 | ---------- | ----------- |
-| [Streampunk/sdpoker](https://github.com/Streampunk/sdpoker) | Test tool for SDP files conforming to the ST.2110 standards |
+| [AMWA-TV/sdpoker](https://github.com/AMWA-TV/sdpoker) | Test tool for SDP files conforming to the ST.2110 standards |
 
 ## Joint Reference Implementation
 A [joint reference implementation VM](https://github.com/bbc/nmos-joint-ri) has been developed that demonstrates the operation of IS-04/05 together along with a registry, to serve both as example behaviour and a mock device for API clients.
