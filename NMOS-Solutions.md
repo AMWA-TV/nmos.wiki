@@ -14,7 +14,7 @@ To have an implementation added, please submit a GitHub issue to the [NMOS repo]
 | [BBC R&D Authorisation Server](https://github.com/bbc/nmos-auth-server) | Python | Apache 2.0 | OAuth2 Authorisation Server based on AMWA NMOS BCP-003-02 / IS-10 |
 | [Mellanox NMOS Docker](https://dockr.ly/2K046pJ) | N/A | Apache 2.0 | Docker container IS-04/05/07/09, BCP-003-02 |
 | [Riedel NMOS Explorer](https://myriedel.riedel.net/en/downloads/) | N/A | Freeware | IS-04 and IS-05 client application for Windows and Linux |
-| [Sony nmos-cpp](https://github.com/sony/nmos-cpp) | C++  | Apache 2.0 | IS-04 and IS-05 API implementations, registry and node applications |
+| [Sony nmos-cpp](https://github.com/sony/nmos-cpp) | C++  | Apache 2.0 | IS-04, IS-05, IS-07, IS-09 API implementations, cross-platform registry and node applications |
 | [Sony nmos-js](https://github.com/sony/nmos-js) | Javascript | Apache 2.0 | IS-04 and IS-05 web-based client application |
 | [Streampunk Media Ledger](https://github.com/Streampunk/ledger) | Javascript (NodeJS)  | Apache 2.0 | IS-04 v1.0 APIs |
 
