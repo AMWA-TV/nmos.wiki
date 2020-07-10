@@ -4,8 +4,6 @@ To date they have been Interface Specifications and Best Current Practice, given
 
 The formal place to check on the status of AMWA specifications is the [AMWA website](https://www.amwa.tv/specifications). However the NMOS specifications themselves are currently held in repositories on [GitHub](https://github.com/AMWA-TV/nmos), with HTML renders on [GitHub Pages](https://amwa-tv.github.io/nmos). 
 
-For convenience we provide appropriate links to the specifications and HTML renders on this wiki, and will ensure these stay up to date.
-
 NMOS Specifications typically define APIs using RAML and JSON Schema, together with Markdown documents on their usage.  
 
 AMWA's specification process is described in BCP-001. See AMWA's [specification page](https://www.amwa.tv/specifications) to access it.
