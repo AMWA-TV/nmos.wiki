@@ -45,7 +45,7 @@
 
 ## What are the Networked Media Open Specifications / NMOS?
 
-The Networked Media Open Specifications (NMOS for short) support professional AV media industry’s transition to a “fully-networked” architecture, by providing an interoperable approach to discoving, connecting and managing resources.
+The Networked Media Open Specifications (NMOS for short) support professional AV media industry’s transition to a “fully-networked” architecture, by providing an interoperable approach to discovering, connecting and managing resources.
 
 NMOS specs are required by other industry recommendations, in particular [TR-1001-1], which addresses requirements for the behaviour of media devices and the network enviroment in which devices run.
 
