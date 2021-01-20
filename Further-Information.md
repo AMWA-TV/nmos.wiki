@@ -1,6 +1,6 @@
 ## Finding the Specifications and Documentation
 
-These are hosted [on GitHub](https://github.com/AMWA-TV/nmos) and [on GitHub Pages](https://amwa-tv.github.io/nmos)
+These are hosted [on GitHub](https://github.com/AMWA-TV/nmos) and [at AMWA's spec site](https://specs.amwa.tv/nmos)
 
 ## Presentations about NMOS
 

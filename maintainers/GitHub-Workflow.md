@@ -64,14 +64,14 @@ The following diagram shows this workflow, as well as the AMWA specification pro
 
 _Note: we have recently introduced continuous integration builds of the GitHub Pages, so the below should happen automatically._
 
-We use <https://amwa-tv.github.io/> to provide HTML-rendered versions of documentation, RAML and JSON schemas
+We use <https://specs.amwa.tv/> to provide HTML-rendered versions of documentation, RAML and JSON schemas
 for NMOS Specifications. 
 These should be rendered for all the v#.#-dev and v#.#.x branches and for all release tags. 
 Fortunately we have some scripts to automate this for repos that follow the patterns used by IS-04/05/06/07. 
 These scripts make use of a special gh-pages branch for this purpose. They prepare a tree of documentation
 that is rendered by GitHub (using Jekyll) and served.
 
-All GitHub pages are public, but we only provide public links to them when the repos themselves are made public (which can happen while it's still a Work In Progress). See [here](https://amwa-tv.github.io/nmos) for a list. 
+All GitHub pages are public, but we only provide public links to them when the repos themselves are made public (which can happen while it's still a Work In Progress). See [here](https://specs.amwa.tv/nmos) for a list. 
 
 The scripts require that:
 

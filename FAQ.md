@@ -101,8 +101,6 @@ NMOS has multiple APIs because it includes multiple small pieces of functionalit
 
 Go to the main [NMOS Documentation] page and follow the links to the required specifications.  
 
-> Tip: you can also go directly to e.g. <https://amwa-tv.github.io/is-04> 
-
 For each specification, you will find:
 
 - A description of what it does, why it's needed, how it works
@@ -350,9 +348,9 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 
 [BCP-001]: https://www.amwa.tv/specifications "AMWA BCP-001 AMWA Specification Process"
 
-[BCP-002]: https://amwa-tv.github.io/nmos-grouping "AMWA BCP-002 Recommendations for Grouping NMOS Resources"
+[BCP-002]: https://specs.amwa.tv/bcp-002 "AMWA BCP-002 Recommendations for Grouping NMOS Resources"
 
-[BCP-003]: https://amwa-tv.github.io/nmos-api-security "AMWA BCP-003 Security recommendations for NMOS APIs"
+[BCP-003]: https://specs.amwa.tv/bcp-003 "AMWA BCP-003 Security recommendations for NMOS APIs"
 
 [EBU-R-152]: https://tech.ebu.ch/publications/r152 "EBU R 152: Strategy for the Adoption of an NMOS Open Discovery & Connection Protocol"
 
@@ -360,9 +358,9 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 
 [End User Guides]: https://github.com/AMWA-TV/nmos/wiki/End-Users "End User Guides"
 
-[Glossary]: https://amwa-tv.github.io/nmos/branches/master/Glossary.html "Glossary"
+[Glossary]: https://specs.amwa.tv/nmos/branches/master/Glossary.html "Glossary"
 
-[NMOS-Solutions]: https://amwa-tv.github.io/nmos/branches/master/NMOS-Solutions.html "NMOS Solutions"
+[NMOS-Solutions]: https://specs.amwa.tv/nmos/branches/master/NMOS-Solutions.html "NMOS Solutions"
 
 [Incubator rules]: https://www.amwa.tv/bylaws-policy-documents-and-license "AMWA Networked Media Incubator rules"
 
@@ -378,11 +376,11 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 
 [Networked Media Incubator]: http://nmos.tv/about_NMI.html "Networked Media Incubator"
 
-[NMOS Documentation]: https://amwa-tv.github.io/nmos "NMOS Documentation"
+[NMOS Documentation]: https://specs.amwa.tv/nmos "NMOS Documentation"
 
 [NMOS Testing]: https://amwa-tv.github.io/nmos-testing/ "NMOS API Testing Tool"
 
-[Parameter Registers]: https://amwa-tv.github.io/nmos-parameter-registers/ "NMOS Parameter Registers"
+[Parameter Registers]: https://specs.amwa.tv/nmos-parameter-registers/ "NMOS Parameter Registers"
 
 [In-stream Signalling Specification]: https://github.com/AMWA-TV/nmos-in-stream-id-timing "AMWA WIP Specification: In-stream Signalling of Identity and Timing information for RTP streams"
 
@@ -392,11 +390,11 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 
 [ST 2110]: https://www.smpte.org/smpte-st-2110-faq "ST 2110 FAQ"
  
-[Technical Overview]: https://amwa-tv.github.io/nmos/branches/master/NMOS_Technical_Overview.html "NMOS Technical Overview"
+[Technical Overview]: https://specs.amwa.tv/nmos/branches/master/NMOS_Technical_Overview.html "NMOS Technical Overview"
 
 [TR-1001-1]: http://www.jt-nm.org/documents/JT-NM_TR-1001-1:2018_v1.0.pdf "JT-NM TR-1001: System Environment and Device Behaviors For SMPTE ST 2110 Media Nodes in Engineered Networks"
 
-[Upgrade Path]: https://amwa-tv.github.io/nmos-discovery-registration/tags/v1.3/docs/6.0._Upgrade_Path.html "Upgrade Path"
+[Upgrade Path]: https://specs.amwa.tv/is-04/v1.3/docs/6.0._Upgrade_Path.html "Upgrade Path"
 
 [WBU-Pyramid]: https://worldbroadcastingunions.org/wbu-supports-ebus-technology-pyramid-for-media-nodes/ "WBU Endorses EBU Pyramid"
 

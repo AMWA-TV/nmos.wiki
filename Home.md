@@ -26,4 +26,4 @@ We are still learning how best to develop and run this wiki, so if you're intere
 
 [Networked Media Incubator and the NMOS programme](https://www.nmos.tv)
 
-[AMWA's GitHub site](https://github.com/AMWA-TV/) and [GitHub-hosted documentation](https://amwa-tv.github.io/nmos)
+[AMWA's GitHub site](https://github.com/AMWA-TV/) and [Spec pages](https://specs.amwa.tv/nmos)
