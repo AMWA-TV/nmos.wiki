@@ -82,7 +82,3 @@ If you set up a repo from the template at <https://github.com/AMWA-TV/nmos-templ
 
 Specification maintainers should please work with NMOS Steering and the Networked Media Incubator chair to ensure everything is consistent.
 
-The following diagram shows the above for some of the example workflow:
-
-![NMOS specs versions git branches](maintainers/images/nmos-specs-versions-git-branches-gh-pages.png)
-  
