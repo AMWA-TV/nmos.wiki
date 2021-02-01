@@ -371,7 +371,7 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
 
 [JT-NM]: http://jt-nm.org "Joint Task Force on Networked Media (JT-NM)"
 
-[JT-NM Reference Architecture]: http://jt-nm.org/RA-1.0/ "JT-NM Reference Architecture 1.0"
+[JT-NM Reference Architecture]: http://jt-nm.org/reference-architecture/ "JT-NM Reference Architecture 1.0"
 
 [JT-NM Tested]: http://jt-nm.org/jt-nm_tested/ "JT-NM Tested"
 
@@ -395,7 +395,7 @@ The [EBU][EBU-R-152] and [WBU][WBU-Pyramid] support the adoption of IS-04 and IS
  
 [Technical Overview]: https://specs.amwa.tv/nmos/branches/master/NMOS_Technical_Overview.html "NMOS Technical Overview"
 
-[TR-1001-1]: http://www.jt-nm.org/documents/JT-NM_TR-1001-1:2018_v1.0.pdf "JT-NM TR-1001: System Environment and Device Behaviors For SMPTE ST 2110 Media Nodes in Engineered Networks"
+[TR-1001-1]: https://www.jt-nm.org/tr-1001-1 "JT-NM TR-1001: System Environment and Device Behaviors For SMPTE ST 2110 Media Nodes in Engineered Networks"
 
 [Upgrade Path]: https://specs.amwa.tv/is-04/v1.3/docs/6.0._Upgrade_Path.html "Upgrade Path"
 

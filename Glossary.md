@@ -60,6 +60,6 @@ Note that (despite its name) a Source is:
 
 [//]: # (References/Links)
 
-[JT-NM RA]: http://jt-nm.org/RA-1.0/ "Joint Task Force on Networked Media (JT-NM): Reference Architecture V1.0"
+[JT-NM RA]: http://jt-nm.org/reference-architecture/ "Joint Task Force on Networked Media (JT-NM): Reference Architecture V1.0"
 
 [RTP In-stream Signalling Specification]: https://github.com/AMWA-TV/nmos-in-stream-id-timing "AMWA WIP Specification: In-stream Signalling of Identity and Timing information for RTP streams"
