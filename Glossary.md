@@ -1,5 +1,7 @@
 [//]: # (ToC goes after this comment. Create it with "gh-md-toc")
 
+> **THIS PAGE IS MOVING TO https://specs.amwa.tv/nmos. PLEASE DO NOT EDIT**
+
 * [Device](#device)
 * [Flow](#flow)
 * [Grain](#grain)
