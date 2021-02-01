@@ -66,9 +66,9 @@ Specifications are rendered to HTML and servered from <https://specs.amwa.tv/>.
 
 This happens in the `.render/` directory, and the details of which branches and releases should be rendered are set in `.render/_config.yml`
 
-Renders can be performed manually (contact an admin for details) and are carried out automatically on a push using a GitHub Action workflow defined in `.github/render.yml`.
+Renders can be performed manually (contact an admin for details) and are carried out automatically on a push using a GitHub Action workflow defined in `.github/workflows/render.yml`.
 
-Correct rendering requres that
+Correct rendering requires that
 
 - The Specification uses RAML and JSON Schema, JSON examples of REST calls, and Markdown documentation
 - RAML files are in APIs/ with extension '.raml'
