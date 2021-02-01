@@ -1,3 +1,6 @@
+
+> **THIS PAGE IS MOVING TO https://specs.amwa.tv/nmos. PLEASE DO NOT EDIT**
+
 [//]: # (ToC goes after this comment. Create it with "gh-md-toc")
 
 * [What are the Networked Media Open Specifications / NMOS?](#what-are-the-networked-media-open-specifications--nmos)
