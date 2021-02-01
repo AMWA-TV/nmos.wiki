@@ -16,7 +16,7 @@ Branches ending in ‘.x’ are used for published versions of specifications wh
 
 Branches ending in ‘-dev’ are under active development and are used for work in progress on the next major or minor version of the specification.
 
-We do not make use of the 'master' branch.  This should be deleted from specification repositories, and the default branch set to the most recent ‘.x’ branch.
+We do not make use of the 'main' branch.  This should be deleted from specification repositories, and the default branch set to the most recent ‘.x’ branch.
 
 ## Tagging Releases
 
@@ -25,7 +25,7 @@ When a new version is ready, a ‘tag’ should be created in the relevant ‘.x
 Multiple tags may exist on a single ‘.x’ branch, but these should correspond only to ‘patch’ releases which fix bugs or update documentation.
 
 For example, the following releases may exist on a ‘v1.5.x’ branch:
-*   v1.5
+*   v1.5.0
 *   v1.5.1
 *   v1.5.2
 *   etc.
@@ -45,7 +45,7 @@ A typical workflow over the lifetime of a specification is outlined below:
 *   Repository created and ‘master’ branch renamed to ‘v1.0-dev’.
     * Or start by copying the template at <https://github.com/AMWA-TV/nmos-template>, which has this default.
 *   Development work carried out.
-*   ‘v1.0-dev’ renamed to ‘v1.0.x’, a tag created called ‘v1.0’
+*   ‘v1.0-dev’ renamed to ‘v1.0.x’, a tag created called ‘v1.0.0’
     *   A GitHub release may also be made, especially to support AMWA’s publishing a Specification.
 *   ‘v1.1-dev’ branch created at the top of ‘v1.0.x’ for future development.
 *   Documentation fixes for v1.0 are applied via a pull request to ‘v1.1-dev’.
@@ -60,20 +60,15 @@ The following diagram shows this workflow, as well as the AMWA specification pro
 
 ![NMOS specs versions git branches](maintainers/images/nmos-specs-versions-git-branches.png)
 
-## Maintaining GitHub Pages
+## Maintaining Rendered Specifications
 
-_Note: we have recently introduced continuous integration builds of the GitHub Pages, so the below should happen automatically._
+Specifications are rendered to HTML and servered from <https://specs.amwa.tv/>.
 
-We use <https://specs.amwa.tv/> to provide HTML-rendered versions of documentation, RAML and JSON schemas
-for NMOS Specifications. 
-These should be rendered for all the v#.#-dev and v#.#.x branches and for all release tags. 
-Fortunately we have some scripts to automate this for repos that follow the patterns used by IS-04/05/06/07. 
-These scripts make use of a special gh-pages branch for this purpose. They prepare a tree of documentation
-that is rendered by GitHub (using Jekyll) and served.
+This happens in the `.render/` directory, and the details of which branches and releases should be rendered are set in `.render/_config.yml`
 
-All GitHub pages are public, but we only provide public links to them when the repos themselves are made public (which can happen while it's still a Work In Progress). See [here](https://specs.amwa.tv/nmos) for a list. 
+Renders can be performed manually (contact an admin for details) and are carried out automatically on a push using a GitHub Action workflow defined in `.github/render.yml`.
 
-The scripts require that:
+Correct rendering requres that
 
 - The Specification uses RAML and JSON Schema, JSON examples of REST calls, and Markdown documentation
 - RAML files are in APIs/ with extension '.raml'
@@ -81,39 +76,13 @@ The scripts require that:
 - JSON examples in examples/, with extensions '.json'
 - Documents are in docs/, with file names starting '#.#. ' and ending '.md'
 
+If you set up a repo from the template at <https://github.com/AMWA-TV/nmos-template> this will be put in place for you.
 
-If you set up a repo from the template at <https://github.com/AMWA-TV/nmos-template> 
-you will have the gh-pages branch and scripts. 
+## Keeping amwa.tv up to date
 
-For an existing repo:
-* Create a gh-pages branch
-  * The repo should then be set to build from this branch. You can check this in its Settings.
-* Delete all files in the gh-pages branch (this will make sense shortly!)
-* Copy Makefile, *.sh, intro.md and README.md from the gh-pages branch of the template repo 
-  at <https://github.com/AMWA-TV/nmos-template>
-
-In any case:
-* Edit repo-settings.sh, intro.md and README.md to correspond to your Specification
-* Follow the instructions in the README.md on the gh-pages branch, i.e.:
-  * ``make distclean`` clears out everything unwanted
-  * ``make build-tools`` installs raml2html and jsonlint
-  * ``make`` checks out each important branch and tag in turn, renders RAML, creates indexes and makes a doc tree.
-  * ``make push`` updates gh-pages which in turn triggers a rebuild on GitHub's server
-
-Then after committing, making tag releases etc:
-* ``make clean`` clears the old doc tree
-* ``make``
-* ``make push``
-
-As this is quite complicated, we hope to have this automated on a web-based CI system in the future.
+Specification maintainers should please work with NMOS Steering and the Networked Media Incubator chair to ensure everything is consistent.
 
 The following diagram shows the above for some of the example workflow:
 
 ![NMOS specs versions git branches](maintainers/images/nmos-specs-versions-git-branches-gh-pages.png)
   
-## Keeping amwa.tv up to date
-
-After preparing a release, or starting a new work in progress, please contact AMWA HQ with details of the updated links
-that should appear on <https://www.amwa.tv/projects/interface_specifications.shtml>, 
-both for the repo and the documentation. See [BCP-001.1](https://amwa.tv/projects/BCP-001.shtml) for more details.
-
