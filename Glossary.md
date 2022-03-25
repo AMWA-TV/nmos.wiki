@@ -1,1 +1,1 @@
-This pages is now at <https://specs.amwa.tv/nmos/branches/main/docs/4.0._Glossary.html>
+This pages is now at <https://specs.amwa.tv/nmos/branches/main/docs/Glossary.html>
