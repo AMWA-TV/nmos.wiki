@@ -1,3 +1,5 @@
+Note that the following information has largely been absorbed into [AMWA INFO-004 NMOS Implementation Guide for DNS-SD](https://specs.amwa.tv/info-004).
+
 Unicast DNS provides a more scalable discovery solution for APIs which make use of DNS-SD, as opposed to multicast DNS. Any standard DNS server will support the ability to advertise DNS-SD services. The following examples show how to configure some popular DNS servers to advertise an IS-04 Registration and Query API. Similar configuration can be applied to other server implementations.
 
 ### Linux BIND
