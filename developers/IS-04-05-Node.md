@@ -1,6 +1,6 @@
 Please refer to the [Generic API Server](Generic-API-Server) page as a starting point before considering the specifics below.
 
-A list of open source IS-04 registry implementations which may be of use when developing a Node is available from the [NMOS Solutions](NMOS-solutions) page.
+A list of open source IS-04 registry implementations which may be of use when developing a Node is available from the [NMOS Solutions](https://specs.amwa.tv/nmos/branches/main/docs/NMOS_Solutions.html) page.
 
 ## Basic Guide
 
@@ -12,11 +12,11 @@ A list of open source IS-04 registry implementations which may be of use when de
 
 ## Best Practice
 * Observe and interpret all of the TXT records returned with the DNS Service Discovery responses. These indicate the preferred API instance to use (via 'pri'), the API versions supported (via 'api_ver') and the protocol supported (via 'api_proto').
-* If a Registration API request fails, follow the procedures described [here](https://github.com/AMWA-TV/nmos-discovery-registration/blob/v1.2.x/docs/4.1.%20Behaviour%20-%20Registration.md#error-conditions) and in the notes below, including use of exponential backoff when error responses are returned.
+* If a Registration API request fails, follow the procedures described [here](https://specs.amwa.tv/is-04/branches/v1.3.x/docs/APIs.html#error-codes--responses) and in the notes below, including use of exponential backoff when error responses are returned.
 * Permit re-configuration of your Node's heartbeat interval, whilst observing the required defaults.
 * Expose configuration options where multiple modes of operation exist. These may include, but are not limited to:
-   * [Registration version](https://github.com/AMWA-TV/nmos-discovery-registration/blob/v1.2.x/docs/6.0.%20Upgrade%20Path.md#requirements-for-nodes-node-apis): Providing the option between 'auto' if supported, or a list of supported versions.
-   * [Discovery mode](https://github.com/AMWA-TV/nmos-discovery-registration/blob/v1.2.x/docs/3.0.%20Discovery.md#unicast-vs-multicast-dns-sd): Providing the option between 'auto', 'unicast' or 'multicast' DNS.
+   * [Registration version](https://specs.amwa.tv/is-04/branches/v1.3.x/docs/Upgrade_Path.html#requirements-for-nodes-node-apis): Providing the option between 'auto' if supported, or a list of supported versions.
+   * [Discovery mode](https://specs.amwa.tv/is-04/branches/v1.3.x/docs/Discovery.html#unicast-vs-multicast-dns-sd): Providing the option between 'auto', 'unicast' or 'multicast' DNS.
    * [Protocol](https://github.com/AMWA-TV/nmos/wiki/BCP-003): Providing the option between 'http' or 'https' if both are supported.
 
 ### Registration Procedure
@@ -59,14 +59,14 @@ See the [DNS Configuration Guide](DNS-Servers) for how to configure a DNS server
 
 ## IS-04/05 Interoperability
 
-The Connection Management API shares a data model with the NMOS IS-04 specification, and as a result it is designed to be used alongside it. The following implementation notes identify correct behaviour for doing this.
+The IS-05 Device Connection Management specification shares a data model with the IS-04 specification, and as a result it is designed to be used alongside it. The following implementation notes identify correct behaviour for doing this.
 
 When this API is used alongside IS-04 in a deployment, the IS-04 APIs should be operating at version 1.2 or greater in order to ensure full interoperability.
 Discovery
 
-The Connection Management API should be advertised as a ‘control’ endpoint when publishing a compliant NMOS Device. By using the common type ‘urn:x-nmos:control:sr-ctrl/v1.0’, control interfaces can identify all Devices which implement the Connection Management API, and the URLs required to access them.
+The Connection API should be advertised as a 'control' endpoint when publishing a compliant NMOS Device. By using the common type 'urn:x-nmos:control:sr-ctrl/v1.0', control interfaces can identify all Devices which implement the Connection API, and the URLs required to access them.
 
-Example: The ‘controls’ attribute of a single NMOS Device
+Example: The 'controls' attribute of a single NMOS Device
 
 ```json
 "controls": [
@@ -77,14 +77,14 @@ Example: The ‘controls’ attribute of a single NMOS Device
 ]
 ```
 
-Note as above that the API version is included in the ‘type’, and in the ‘href’. As new versions of the Connection Management API are published, further control endpoints may be advertised for Devices which support multiple versions simultaneously.
+Note as above that the API version is included in the 'type', and in the 'href'. As new versions of the Connection API are published, further control endpoints may be advertised for Devices which support multiple versions simultaneously.
 
-A given instance of the Connection Management API may offer control of multiple Devices in a Node from a single URI. Alternatively there may be multiple instances of the API on one Node, each corresponding to one Device. A separate ‘control’ endpoint for each Device’s Connection Management instance must be advertised, even if the URI is the same.
+A given instance of the Connection API may offer control of multiple Devices in a Node from a single URI. Alternatively there may be multiple instances of the API on one Node, each corresponding to one Device. A separate 'control' endpoint for each Device's Connection Management instance must be advertised, even if the URI is the same.
 
 ### Sender & Receiver IDs
 
-The UUIDs used to advertise Senders and Receivers in the Connection Management API must match those used in a corresponding IS-04 implementation.
+The UUIDs used to advertise Senders and Receivers in the Connection API must match those used in a corresponding IS-04 implementation.
 
 ### Version Increments
 
-In order to prevent unnecessary polling of the Connection Management API, changes to active connection parameters should be signalled via the IS-04 versioning mechanism. When the ‘active’ parameters of a Sender or Receiver are modified, or when a re-activation of the same parameters is performed, the ‘version’ attribute of the relevant IS-04 Sender or Receiver must be updated to the instant of the activation.
+In order to prevent unnecessary polling of the Connection API, changes to active connection parameters should be signalled via the IS-04 versioning mechanism. When the 'active' parameters of a Sender or Receiver are modified, or when a re-activation of the same parameters is performed, the 'version' attribute of the relevant IS-04 Sender or Receiver must be updated to the instant of the activation.
