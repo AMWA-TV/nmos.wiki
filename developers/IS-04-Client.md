@@ -12,7 +12,7 @@ Further documentation for WebSocket communication is available [here](https://sp
 
 ## Best Practice
 
-* Make use of the [Query API downgrade](https://specs.amwa.tv/is-04/branches/v1.3.x/docs/APIs_-_Query_Parameters.html#downgrade-queries) function wherever possible. This ensures that you can display Nodes and their resources via your interface, even if they only support a lower version of the API specifications.
+* Make use of the Query API [downgrade queries](https://specs.amwa.tv/is-04/branches/v1.3.x/docs/APIs_-_Query_Parameters.html#downgrade-queries) mechanism wherever possible. This ensures that you can display Nodes and their resources via your user interface, even if they only support a lower version of the API specifications. See [Requirements for Query API Clients](https://specs.amwa.tv/is-04/branches/v1.3.x/docs/Upgrade_Path.html#requirements-for-query-api-clients) for more information.
 * Use [basic queries](https://specs.amwa.tv/is-04/branches/v1.3.x/docs/APIs_-_Query_Parameters.html#basic-queries) (and [advanced query language](https://specs.amwa.tv/is-04/branches/v1.3.x/docs/APIs_-_Query_Parameters.html#advanced-rql-queries-optional) where available) to cut down on the volume of resources returned to your client.
 * Observe and interpret all of the TXT records returned with the DNS Service Discovery responses. These indicate the preferred API instance to use (via 'pri'), the API versions supported (via 'api_ver') and the protocol supported (via 'api_proto').
 * If all available Query APIs return errors, use an exponential backoff algorithm when retrying until a success code is returned.
